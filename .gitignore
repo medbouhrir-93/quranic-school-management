@@ -1,0 +1,77 @@
+# ============================================================
+# QuranSchool — .gitignore (étend celui de V5-6.44)
+# ============================================================
+
+# --- Dépendances et builds ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Secrets et environnement ---
+.env
+.env.local
+.env.test
+.env.*.local
+!.env.example
+
+# --- Journaux ---
+*.log
+npm-debug.log*
+
+# --- Rapports de diagnostic locaux ---
+/eslint-report.json
+/lint-diagnostic.txt
+/audit-reports/
+/etat-*.csv
+
+# --- Sauvegardes de base de données (DONNÉES D'ÉLÈVES) ---
+*.backup
+*.dump
+*.sql.gz
+/backups/
+/archives/
+/pre-v5*.sql
+quran-v3-*-before-test.json
+
+# --- Données d'élèves et d'inscriptions (ne jamais versionner) ---
+/reinscriptions-*.csv
+/modele-inscriptions-*.csv
+/modele-inscriptions-*.xlsx
+/V5-finances-dashboards-integres*.zip
+
+# --- Anciennes copies de travail (remplacées par Git) ---
+*.bak
+*.bak-*
+*.perime
+*.avant-*.bak
+*.before-*.bak
+drizzle.config.json.bak
+next.config.ts.bak-*
+
+# --- Installateurs générés (régénérés par scripts/build_installer_v6.py) ---
+/install_v5_*.py
+/install-v*.cjs*
+!scripts/install_v5_*.py
+
+# --- Scripts de depot de lots (Git les remplace ; ils restent sur le disque) ---
+/scripts/Deposer-*.ps1
+/scripts/Diagnostic-Projet (1).ps1
+
+# --- Fichiers parasites créés par erreur à la racine ---
+/--pg-bin
+/--project
+/cd
+/npm
+/py
+/rmdir
+/'$'+(i+1)).join('
+/'+remaining)
+
+# --- Éditeur / système ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,8 @@
+V5.2-A1 — CSV templates and read-only preview API
+Copy the src folder into your project root, merging folders. No existing file is replaced.
+GET /api/csv?school=otrojah&kind=students  -> CSV template
+POST /api/csv?school=otrojah&kind=students -> raw CSV body, JSON preview (no database writes)
+Schools: otrojah, ahl-alquran. Kinds: students, teachers, parents, assistants.
+Requires an authenticated administrator of the selected school.
+WARNING: schema for parents/assistants is provisional; templates are NOT yet import-ready.
+Run npx tsc --noEmit && npx eslint src --max-warnings 0

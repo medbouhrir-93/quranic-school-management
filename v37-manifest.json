@@ -1,0 +1,42 @@
+[
+  {
+    "path": "src/app/layout.tsx",
+    "before": "44c925637fd677f3172cd993490b5ff6a5d7a16d5a0cec62ba38271395f36fa6",
+    "after": "024da12e91d6a7a8216e82eea3c3134fe47d8d9b353e5873f3f4805bd87f595d"
+  },
+  {
+    "path": "src/components/ahl-alquran/aq-dashboard.tsx",
+    "before": "0e06faf23efa0b737ed518d40b19ba76b334bb7b74fd821911625cafb22e4518",
+    "after": "950ca776ce1eaee2f7d9311c8e52a453057221d49ff845a99cfb337621cb7137"
+  },
+  {
+    "path": "src/components/ahl-alquran/aq-login.tsx",
+    "before": "18aaad36a1e3c3db13de1d4595e333fe265ef24d1488ed1dfee31f09cde4faf2",
+    "after": "dd4b7b46e47facc003f0e800278b5108ace5a93df82e2451a010554ae322f3ad"
+  },
+  {
+    "path": "src/components/dashboard-app.tsx",
+    "before": "d9e025ad72b5b794e1955b456a65662a6c396522a30c375851b6486767b55f40",
+    "after": "b953499fb4e9cfcfae0590a49a16f265bd7bd2a89bd2368aee05bad491f4825f"
+  },
+  {
+    "path": "src/components/login-experience.tsx",
+    "before": "80a16d2d728bbbb230c8578b142f0d4896887220de93d3429af13b31cbb8913a",
+    "after": "e2f6cbdba95d3cc6b7875f17e62135f8de5542190cd59c88c1c6ca6334fba989"
+  },
+  {
+    "path": "src/components/platform-login.tsx",
+    "before": "9580e7fb0cd72e88722a34002e232f20ec3bd1aa3a70466aa6d068e08cf66bdb",
+    "after": "c71f470fac49d54603fef1574ce5e0568a2ea7c9a12e983a49a3afa9cc256e7f"
+  },
+  {
+    "path": "src/i18n/dict/generated/nourania.ts",
+    "before": "832f8114e9199e8513899a8d54da578ee76d33c80d5448af70bd160f7bf7d7da",
+    "after": "d9eb982f28faa90f1c8c60b50261bac56ad878e1c8d58e3dc691118e72f9c2bb"
+  },
+  {
+    "path": "src/i18n/dict/generated/quran-games.ts",
+    "before": "6e30bf8da2bef2933d49066f8a7d7cbc2fa90f0b83dd470ef0586965f6e27df6",
+    "after": "4774d5313bcaaba8f3c2fb9b3a90d311522ac77c2218ea3f6c8ba2182f6b3401"
+  }
+]

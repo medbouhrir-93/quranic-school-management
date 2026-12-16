@@ -1,0 +1,21 @@
+CORRECTIF DE NAVIGATION — VERSION TRANSITOIRE
+
+Ce correctif supprime la redirection automatique du portail vers Otrojah et rétablit la page de connexion indépendante d’Ahl Al-Quran.
+Il ne réalise PAS l’authentification unique V3 et ne fusionne aucun compte.
+
+INSTALLATION WINDOWS
+1. Vérifier que la sauvegarde PostgreSQL a été effectuée.
+2. Fermer le serveur Next.js (Ctrl+C).
+3. Extraire cette archive dans C:\Projects\Quranic-School-Management en acceptant le remplacement des fichiers.
+4. Dans CMD :
+   cd /d C:\Projects\Quranic-School-Management
+   npm run build
+   npm run dev
+5. Ouvrir http://localhost:3000/portal puis sélectionner Ahl Al-Quran.
+6. Si aucune session Ahl Al-Quran n’existe, utiliser son compte Ahl Al-Quran sur http://localhost:3000/ahl-alquran/login.
+
+FICHIERS MODIFIÉS
+src/app/portal/page.tsx
+src/app/ahl-alquran/login/page.tsx
+
+ATTENTION : Les comptes restent distincts ; il faut disposer d’identifiants autorisés dans chaque école. Ne pas utiliser de comptes de démonstration en production.

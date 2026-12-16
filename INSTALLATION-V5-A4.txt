@@ -1,0 +1,15 @@
+V5-A4 — Interface financiere (correctif incremental)
+
+1. Conserver la sauvegarde PostgreSQL V5-A3 deja creee.
+2. Copier le ZIP dans C:\Projects\Quranic-School-Archives.
+3. Extraire le contenu du ZIP dans C:\Projects\Quranic-School-Management, en fusionnant les dossiers src.
+4. Dans CMD :
+   cd /d C:\Projects\Quranic-School-Management && npx tsc --noEmit && npx eslint src --max-warnings 0 && npm run build
+5. Demarrer le serveur et ouvrir http://localhost:3000/admin/finance
+
+Pas de migration supplementaire : utilise les deux tables de V5-A3.
+Attention : ce patch suppose que V5-A3 a ete installe et sa migration appliquee.
+La saisie des frais OtroJah reste dans le module existant ; ici la paie est disponible pour les deux ecoles et la scolarite pour Ahl Al-Quran.
+Les recus sont des impressions simples, sans signature ni valeur de facture fiscale.
+Les statuts sont saisis a la creation et non modifiables dans cette version.
+Validation TypeScript/ESLint/build a effectuer sur le PC de l'utilisateur.

@@ -1,0 +1,152 @@
+ligne;nb;couleurs;extrait
+39;2;#D99B26 #b47f1d;className="inline-flex items-center gap-1.5 rounded-full bg-[#D99B26] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#b47f1d]"
+48;2;#0F4C3A #155e49;className="inline-flex items-center gap-1.5 rounded-full bg-[#0F4C3A] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-[#155e49]"
+55;3;#d6e2d9 #0F4C3A #f2f7f4;className="inline-flex items-center gap-1.5 rounded-full border border-[#d6e2d9] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F4C3A] hover:bg-[#f2f7f4]"
+68;1;#e3e8df;<div className="mx-auto mt-3 max-w-xs overflow-hidden rounded-2xl border border-[#e3e8df] bg-white p-1.5 shadow-sm">
+80;8;#0F4C3A #0D9488 #D99B26 #2563EB #7C3AED #EA580C #0F766E #B45309;const WHEEL_SLICE_COLORS = ["#0F4C3A", "#0D9488", "#D99B26", "#2563EB", "#7C3AED", "#EA580C", "#0F766E", "#B45309"],
+157;1;#e2e7df;<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-[#e2e7df]">
+158;1;#0F4C3A;<span className="text-xs font-semibold text-[#0F4C3A]">🎡 {round + 1} / {totalRounds}</span>
+160;1;#7c877f;<span className="text-[10px] font-semibold uppercase tracking-wide text-[#7c877f]">{t("wheelTopics")}:</span>
+168;3;#0F4C3A #eef2ee #7c877f;slices.includes(slug) ? "bg-[#0F4C3A] text-white" : "bg-[#eef2ee] text-[#7c877f]",
+175;2;#fef3c7 #92400e;<span className="rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#92400e]">{score} pts</span>
+179;1;#e3e8df;<div className="flex flex-col items-center justify-center rounded-3xl border border-[#e3e8df] bg-white px-5 py-8 shadow-sm">
+182;2;#D99B26 #fff;<svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 26L4 6h20L14 26Z" fill="#D99B26" stroke="#fff" strokeWidth="2.5" /></svg>
+185;2;#FBFAF6 #0F4C3A;className="relative grid h-64 w-64 place-items-center rounded-full border-[8px] border-[#FBFAF6] shadow-xl ring-4 ring-[#0F4C3A]/15 sm:h-72 sm:w-72"
+204;2;#0F4C3A #E2B54A;<span className="grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-[#0F4C3A] text-lg font-bold text-[#E2B54A] shadow">★</span>
+211;2;#0F4C3A #0D9488;className="mt-7 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#0F4C3A] to-[#0D9488] px-7 py-3.5 text-sm font-bold text-white shadow-lg trans...
+217;1;#e3e8df;<div className="rounded-3xl border border-[#e3e8df] bg-white p-6 shadow-sm">
+219;2;#e6f4ef #0F4C3A;<span className="rounded-full bg-[#e6f4ef] px-3 py-1 text-xs font-bold text-[#0F4C3A]">{topicName(currentQ.topicSlug)}</span>
+220;2;#fef3c7 #92400e;{multiplier > 1 && <span className="rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#92400e]">★ ×{multiplier} Bonus</span>}
+222;1;#0F4C3A;<h3 className="mt-4 text-center text-base font-bold text-[#0F4C3A] sm:text-lg">{currentQ.prompt}</h3>
+225;2;#e8dfc8 #fcf9f0;<div className="mt-4 rounded-2xl border border-[#e8dfc8] bg-[#fcf9f0] p-4 text-center">
+226;1;#0F4C3A;{currentQ.quranicText && <p dir="rtl" lang="ar" className="nr-ar text-3xl leading-[2] text-[#0F4C3A]">{currentQ.quranicText}</p>}
+227;1;#9a7b43;{currentQ.surahRef && <p className="mt-1 text-[11px] font-semibold text-[#9a7b43]">{currentQ.surahRef}</p>}
+242;3;#e2e7df #0D9488 #f2fbf9;picked === null && "border-[#e2e7df] bg-white hover:border-[#0D9488] hover:bg-[#f2fbf9]",
+243;3;#16a34a #ecfdf3 #14532d;picked !== null && isCorrect && "border-[#16a34a] bg-[#ecfdf3] text-[#14532d]",
+244;3;#dc2626 #fef2f2 #991b1b;picked !== null && isSelected && !isCorrect && "nr-shake border-[#dc2626] bg-[#fef2f2] text-[#991b1b]",
+245;1;#e2e7df;picked !== null && !isSelected && !isCorrect && "border-[#e2e7df] opacity-45",
+254;2;#d6e7df #f4faf7;<div className="nr-pop mt-5 rounded-2xl border border-[#d6e7df] bg-[#f4faf7] p-4">
+255;1;#0F4C3A;<p className="text-xs font-bold text-[#0F4C3A]">{picked === currentQ.correctIndex ? `✓ ${t("correct")}` : `✕ ${t("incorrect")}`}</p>
+256;1;#4d6259;<p className="mt-1 text-xs leading-5 text-[#4d6259]">{currentQ.explanation}</p>
+258;2;#0F4C3A #155e49;<button onClick={nextTurn} className="rounded-xl bg-[#0F4C3A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#155e49]">{t("next")} →</button>
+335;1;#e2e7df;<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-[#e2e7df]">
+337;2;#fef3c7 #92400e;<div className="relative grid h-12 w-12 place-items-center rounded-full bg-[#fef3c7] font-display text-lg font-bold text-[#92400e]">
+338;1;#EA580C;<Timer size={14} className="absolute -top-1 text-[#EA580C]" />
+342;1;#0F4C3A;<p className="text-xs font-bold text-[#0F4C3A]">{idx + 1} / {deck.length} · {topicName(q.topicSlug)}</p>
+343;1;#eef2ee;<div className="mt-1 h-2 w-36 overflow-hidden rounded-full bg-[#eef2ee]">
+344;2;#dc2626 #0D9488;<div className={cn("h-full transition-all duration-1000", pct < 30 ? "bg-[#dc2626]" : "bg-[#0D9488]")} style={{ width: `${pct}%` }} />
+352;3;#EA580C #eef2ee #52665c;className={cn("rounded-full px-3 py-1 text-[11px] font-semibold", teamMode ? "bg-[#EA580C] text-white" : "bg-[#eef2ee] text-[#52665c]")}
+356;2;#fff7ed #c2410c;<span className="inline-flex items-center gap-1 rounded-full bg-[#fff7ed] px-3 py-1 text-xs font-bold text-[#c2410c]"><Flame size={13} /> {streak}</span>
+363;4;#0F4C3A #E2B54A #52665c #e2e7df;<div key={name} className={cn("rounded-2xl p-3 text-center transition", ti === currentTeam ? "bg-[#0F4C3A] text-white ring-2 ring-[#E2B54A]" : "bg-white text-[#...
+371;1;#e3e8df;<div className="rounded-3xl border border-[#e3e8df] bg-white p-6 shadow-sm">
+372;1;#0F4C3A;<h3 className="text-center text-base font-bold text-[#0F4C3A] sm:text-lg">{q.prompt}</h3>
+375;2;#e8dfc8 #fcf9f0;<div className="mt-4 rounded-2xl border border-[#e8dfc8] bg-[#fcf9f0] p-4 text-center">
+376;1;#0F4C3A;{q.quranicText && <p dir="rtl" lang="ar" className="nr-ar text-3xl leading-[2] text-[#0F4C3A]">{q.quranicText}</p>}
+377;1;#9a7b43;{q.surahRef && <p className="text-[11px] font-semibold text-[#9a7b43]">{q.surahRef}</p>}
+389;3;#e2e7df #EA580C #fff7ed;picked === null && "border-[#e2e7df] bg-white hover:border-[#EA580C] hover:bg-[#fff7ed]",
+390;3;#16a34a #ecfdf3 #14532d;picked !== null && i === q.correctIndex && "border-[#16a34a] bg-[#ecfdf3] text-[#14532d]",
+391;3;#dc2626 #fef2f2 #991b1b;picked === i && i !== q.correctIndex && "nr-shake border-[#dc2626] bg-[#fef2f2] text-[#991b1b]",
+400;1;#f4faf7;<div className="nr-pop mt-5 rounded-2xl bg-[#f4faf7] p-4">
+401;1;#0F4C3A;<p className="text-xs font-bold text-[#0F4C3A]">{picked === q.correctIndex ? `✓ ${t("correct")}` : `✕ ${t("incorrect")}`}</p>
+402;1;#4d6259;<p className="mt-1 text-xs leading-5 text-[#4d6259]">{q.explanation}</p>
+404;1;#0F4C3A;<button onClick={next} className="rounded-xl bg-[#0F4C3A] px-5 py-2 text-xs font-bold text-white">{t("next")} →</button>
+465;2;#0F4C3A #0A2E23;<div className="rounded-3xl bg-gradient-to-br from-[#0F4C3A] to-[#0A2E23] p-6 text-white shadow-xl">
+467;1;#E2B54A;<span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#E2B54A]">
+471;2;#E2B54A #0F4C3A;<button disabled={!lifelines.fifty || picked !== null} onClick={use5050} className="rounded-full bg-[#E2B54A] px-3 py-1 text-xs font-bold text-[#0F4C3A] disable...
+476;1;#5eead4;<p className="mt-4 text-xs uppercase tracking-wider text-[#5eead4]">{topicName(q.topicSlug)}</p>
+479;1;#E2B54A;<div className="mt-4 rounded-2xl border border-[#E2B54A]/30 bg-white/10 p-4 text-center">
+480;1;#fef3c7;<p dir="rtl" lang="ar" className="nr-ar text-3xl leading-[2] text-[#fef3c7]">{q.quranicText}</p>
+481;1;#E2B54A;{q.surahRef && <p className="text-[11px] text-[#E2B54A]">{q.surahRef}</p>}
+484;2;#E2B54A #fef3c7;{showClue && <p className="mt-3 rounded-xl bg-[#E2B54A]/20 px-4 py-2 text-xs text-[#fef3c7]">💡 {q.explanation.slice(0, 90)}…</p>}
+494;1;#E2B54A;picked === null && "border-white/20 bg-white/10 hover:border-[#E2B54A] hover:bg-white/20",
+495;2;#4ade80 #166534;picked !== null && i === q.correctIndex && "border-[#4ade80] bg-[#166534] text-white",
+496;2;#f87171 #991b1b;picked === i && i !== q.correctIndex && "nr-shake border-[#f87171] bg-[#991b1b] text-white",
+499;2;#E2B54A #0F4C3A;<span className="me-2 inline-grid h-6 w-6 place-items-center rounded-full bg-[#E2B54A] text-xs font-bold text-[#0F4C3A]">{["A", "B", "C", "D"][i]}</span>
+506;1;#E2B54A;<p className="text-xs font-bold text-[#E2B54A]">{picked === q.correctIndex ? `✓ ${t("correct")}` : `✕ ${t("incorrect")}`}</p>
+509;2;#E2B54A #0F4C3A;<button onClick={advance} className="rounded-xl bg-[#E2B54A] px-5 py-2 text-xs font-bold text-[#0F4C3A]">
+517;1;#e3e8df;<aside className="rounded-3xl border border-[#e3e8df] bg-white p-4 shadow-sm">
+518;1;#9a7b43;<p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-[#9a7b43]">{t("safeStage")}</p>
+525;1;#D99B26;i === step && "bg-[#D99B26] text-white shadow",
+526;2;#e7f4ed #0F4C3A;i < step && "bg-[#e7f4ed] text-[#0F4C3A]",
+527;1;#8c978f;i > step && "text-[#8c978f]",
+528;2;#fef9e7 #92400e;(i === 2 || i === 5 || i === 9) && i > step && "bg-[#fef9e7] text-[#92400e]",
+607;1;#e3e8df;<div className="rounded-3xl border border-[#e3e8df] bg-white p-6 shadow-sm">
+609;2;#eff6ff #1d4ed8;<span className="rounded-full bg-[#eff6ff] px-3 py-1 text-xs font-bold text-[#1d4ed8]">{topicName(q.topicSlug)}</span>
+610;1;#6f7c74;<span className="text-xs font-semibold text-[#6f7c74]">{idx + 1} / {deck.length}</span>
+612;1;#7c877f;<p className="mt-3 text-center text-xs font-semibold text-[#7c877f]">{t("tapOrDrag")}</p>
+613;1;#0F4C3A;<h3 className="mt-2 text-center text-base font-bold text-[#0F4C3A]">{q.prompt}</h3>
+615;2;#e8dfc8 #fcf9f0;<div className="mt-4 rounded-2xl border border-[#e8dfc8] bg-[#fcf9f0] p-4 text-center">
+616;1;#0F4C3A;<p dir="rtl" lang="ar" className="nr-ar text-3xl leading-[2] text-[#0F4C3A]">{q.quranicText}</p>
+617;1;#9a7b43;{q.surahRef && <p className="text-[11px] font-semibold text-[#9a7b43]">{q.surahRef}</p>}
+633;3;#2563EB #eff6ff #2563EB;placed === null && "border-[#2563EB]/50 bg-[#eff6ff] text-[#2563EB]",
+634;3;#16a34a #ecfdf3 #14532d;placed !== null && placed === q.correctIndex && "border-[#16a34a] bg-[#ecfdf3] text-[#14532d]",
+635;3;#dc2626 #fef2f2 #991b1b;placed !== null && placed !== q.correctIndex && "nr-shake border-[#dc2626] bg-[#fef2f2] text-[#991b1b]",
+655;6;#2563EB #dbeafe #1e3a8a #bfdbfe #dfe5dc #0D9488;selectedTile === i && placed === null ? "border-[#2563EB] bg-[#dbeafe] text-[#1e3a8a] ring-4 ring-[#bfdbfe]" : "border-[#dfe5dc] bg-white hover:border-[#0D9488]...
+656;2;#16a34a #ecfdf3;placed !== null && i === q.correctIndex && "border-[#16a34a] bg-[#ecfdf3]",
+666;1;#f4faf7;<div className="nr-pop mt-5 rounded-2xl bg-[#f4faf7] p-4">
+667;1;#0F4C3A;<p className="text-xs font-bold text-[#0F4C3A]">{placed === q.correctIndex ? `✓ ${t("correct")}` : `✕ ${t("incorrect")} — ${q.options[q.correctIndex]}`}</p>
+668;1;#4d6259;<p className="mt-1 text-xs leading-5 text-[#4d6259]">{q.explanation}</p>
+670;1;#0F4C3A;<button onClick={next} className="rounded-xl bg-[#0F4C3A] px-5 py-2 text-xs font-bold text-white">{t("next")} →</button>
+728;2;#52665c #e2e7df;<div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-3 text-xs font-semibold text-[#52665c] shadow-sm ring-1 ring-[#e2e7df]"...
+730;2;#dcfce7 #166534;<span className="rounded-full bg-[#dcfce7] px-2.5 py-0.5 text-[11px] font-bold text-[#166534]">✓ {t("flashMasteredCount")}: {masteredCount}</span>
+731;2;#fef3c7 #92400e;<span className="rounded-full bg-[#fef3c7] px-2.5 py-0.5 text-[11px] font-bold text-[#92400e]">↻ {t("flashUnmasteredCount")}: {unmasteredCount}</span>
+738;3;#0F4C3A #eef2ee #52665c;className={cn("rounded-full px-2.5 py-1 text-[10px] font-bold", filterMode === m ? "bg-[#0F4C3A] text-white" : "bg-[#eef2ee] text-[#52665c]")}
+745;1;#52665c;<div className="flex items-center justify-between text-xs font-semibold text-[#52665c]">
+753;4;#D99B26 #fffdf5 #0F4C3A #0D9488;flipped ? "border-[#D99B26] bg-[#fffdf5]" : "border-[#0F4C3A]/20 bg-white hover:border-[#0D9488]",
+756;1;#9a7b43;<div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#9a7b43]">
+758;2;#e6f4ef #0F4C3A;{cardStatus && <span className="rounded-full bg-[#e6f4ef] px-2 py-0.5 text-[#0F4C3A]">SRS Box {cardStatus.box}</span>}
+762;1;#0F4C3A;<h3 className="text-base font-bold text-[#0F4C3A] sm:text-lg">{card.prompt}</h3>
+763;1;#0F4C3A;{card.quranicText && <p dir="rtl" lang="ar" className="nr-ar mt-5 text-4xl leading-[2] text-[#0F4C3A]">{card.quranicText}</p>}
+764;1;#9a7b43;{card.surahRef && <p className="mt-2 text-xs text-[#9a7b43]">{card.surahRef}</p>}
+769;1;#0D9488;<p className="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Answer</p>
+770;1;#0F4C3A;<p className="mt-2 font-display text-2xl text-[#0F4C3A]">{card.options[card.correctIndex]}</p>
+771;1;#4d6259;<p className="mx-auto mt-4 max-w-md text-sm leading-6 text-[#4d6259]">{card.explanation}</p>
+772;1;#0F4C3A;{card.quranicText && <p dir="rtl" lang="ar" className="nr-ar mt-4 text-2xl text-[#0F4C3A]">{card.quranicText}</p>}
+779;4;#fecaca #fef2f2 #b91c1c #fee2e2;<button onClick={() => void rate("again")} className="rounded-2xl border border-[#fecaca] bg-[#fef2f2] py-3 text-xs font-bold text-[#b91c1c] hover:bg-[#fee2e2]"...
+780;4;#fde68a #fffbeb #b45309 #fef3c7;<button onClick={() => void rate("hard")} className="rounded-2xl border border-[#fde68a] bg-[#fffbeb] py-3 text-xs font-bold text-[#b45309] hover:bg-[#fef3c7]">...
+781;2;#0F4C3A #155e49;<button onClick={() => void rate("mastered")} className="rounded-2xl bg-[#0F4C3A] py-3 text-xs font-bold text-white hover:bg-[#155e49]"><Check size={14} classNa...
+851;1;#e3e8df;<div className="space-y-5 rounded-3xl border border-[#e3e8df] bg-white p-6 shadow-sm">
+853;2;#ccfbf1 #0f766e;<span className="rounded-full bg-[#ccfbf1] px-3 py-1 text-xs font-bold text-[#0f766e]">〰️ Madd Measure · {idx + 1}/{deck.length}</span>
+854;1;#9a7b43;<span className="text-xs font-semibold text-[#9a7b43]">{item.surahRef}</span>
+856;2;#e8dfc8 #fcf9f0;<div className="rounded-2xl border border-[#e8dfc8] bg-[#fcf9f0] p-5 text-center">
+857;1;#0F4C3A;<p dir="rtl" lang="ar" className="nr-ar text-4xl font-bold text-[#0F4C3A]">{item.word}</p>
+858;1;#52665c;<p dir="rtl" lang="ar" className="nr-ar mt-2 text-xl text-[#52665c]">{item.ayah}</p>
+863;1;#0F4C3A;<p className="mb-2 text-xs font-bold text-[#0F4C3A]">{t("maddStep1")}</p>
+872;5;#0D9488 #ccfbf1 #115e59 #e2e7df #0D9488;pickedType === mt.id ? "border-[#0D9488] bg-[#ccfbf1] text-[#115e59]" : "border-[#e2e7df] bg-white hover:border-[#0D9488]",
+882;1;#0F4C3A;<p className="mb-2 text-xs font-bold text-[#0F4C3A]">{t("maddStep2")}</p>
+891;5;#D99B26 #fef3c7 #92400e #e2e7df #D99B26;pickedCount === cnt ? "border-[#D99B26] bg-[#fef3c7] text-[#92400e]" : "border-[#e2e7df] bg-white hover:border-[#D99B26]",
+900;1;#f4f7f5;<div className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-[#f4f7f5] p-3">
+901;1;#6f7c74;<span className="text-[10px] font-bold uppercase tracking-wider text-[#6f7c74]">{t("maddPulse")}:</span>
+910;3;#D99B26 #0D9488 #dce3de;pulsing ? "scale-125 bg-[#D99B26] shadow-md" : active ? "bg-[#0D9488]" : "bg-[#dce3de]",
+923;1;#0F4C3A;className="rounded-2xl bg-[#0F4C3A] px-6 py-3 text-sm font-bold text-white disabled:opacity-45"
+929;4;#ecfdf3 #14532d #fef2f2 #991b1b;<div className={cn("nr-pop rounded-2xl p-4", checked ? "bg-[#ecfdf3] text-[#14532d]" : "bg-[#fef2f2] text-[#991b1b]")}>
+933;1;#0F4C3A;<button onClick={next} className="rounded-xl bg-[#0F4C3A] px-5 py-2 text-xs font-bold text-white">{t("next")} →</button>
+978;1;#e3e8df;<div className="space-y-5 rounded-3xl border border-[#e3e8df] bg-white p-6 shadow-sm">
+981;1;#7C3AED;<span className="text-xs font-bold text-[#7C3AED]">قُطْبُ جَدٍّ:</span>
+983;2;#f3e8ff #6d28d9;<span key={l} className="nr-ar grid h-8 w-8 place-items-center rounded-lg bg-[#f3e8ff] text-lg font-bold text-[#6d28d9]">{l}</span>
+986;1;#6f7c74;<span className="text-xs font-semibold text-[#6f7c74]">{idx + 1} / {deck.length}</span>
+993;2;#e8dfc8 #fcf9f0;className="mx-auto max-w-md cursor-grab rounded-3xl border-2 border-[#e8dfc8] bg-[#fcf9f0] p-6 text-center shadow-sm active:cursor-grabbing"
+995;1;#0F4C3A;<p dir="rtl" lang="ar" className="nr-ar text-5xl font-bold text-[#0F4C3A]">{item.word}</p>
+996;1;#9a7b43;<p className="mt-2 text-xs font-semibold text-[#9a7b43]">{item.surahRef}</p>
+1003;3;#0D9488 #f0fdfa #115e59;{ id: "sughra" as const, label: t("qalqSughra"), color: "border-[#0D9488] bg-[#f0fdfa] text-[#115e59]" },
+1004;3;#7C3AED #faf5ff #6b21a8;{ id: "kubra" as const, label: t("qalqKubra"), color: "border-[#7C3AED] bg-[#faf5ff] text-[#6b21a8]" },
+1005;3;#94a3b8 #f8fafc #334155;{ id: "none" as const, label: t("qalqNone"), color: "border-[#94a3b8] bg-[#f8fafc] text-[#334155]" },
+1016;2;#16a34a #ecfdf3;result && item.kind === bin.id && "!border-solid !border-[#16a34a] !bg-[#ecfdf3]",
+1017;2;#dc2626 #fef2f2;result && result.picked === bin.id && !result.ok && "nr-shake !border-[#dc2626] !bg-[#fef2f2]",
+1027;1;#f4faf7;<div className="nr-pop rounded-2xl bg-[#f4faf7] p-4">
+1028;1;#0F4C3A;<p className="text-xs font-bold text-[#0F4C3A]">{result.ok ? `✓ ${t("correct")}` : `✕ ${t("incorrect")}`}</p>
+1029;1;#4d6259;<p className="mt-1 text-xs leading-5 text-[#4d6259]">{note}</p>
+1031;1;#0F4C3A;<button onClick={next} className="rounded-xl bg-[#0F4C3A] px-5 py-2 text-xs font-bold text-white">{t("next")} →</button>
+1074;1;#e3e8df;<div className="space-y-4 rounded-3xl border border-[#e3e8df] bg-white p-5 shadow-sm">
+1076;1;#0F4C3A;<p className="mb-2 text-xs font-bold text-[#0F4C3A]">{t("labTrigger")}</p>
+1084;5;#2563EB #eff6ff #1e3a8a #e2e7df #0D9488;trigger === tr.id ? "border-[#2563EB] bg-[#eff6ff] text-[#1e3a8a]" : "border-[#e2e7df] bg-white hover:border-[#0D9488]",
+1095;1;#0F4C3A;<p className="mb-2 text-xs font-bold text-[#0F4C3A]">{t("labFollow")}</p>
+1103;6;#0D9488 #ccfbf1 #0f766e #e2e7df #fafbf8 #0D9488;letter === ch ? "border-[#0D9488] bg-[#ccfbf1] text-[#0f766e] scale-105" : "border-[#e2e7df] bg-[#fafbf8] hover:border-[#0D9488]",
+1114;3;#0F4C3A #115e59 #1e3a8a;<div className="flex flex-col justify-between rounded-3xl bg-gradient-to-br from-[#0F4C3A] via-[#115e59] to-[#1e3a8a] p-6 text-white shadow-lg">
+1117;1;#E2B54A;<span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-[#E2B54A]"><FlaskConical size={13} /> {t("labDiscove...
+1121;1;#E2B54A;<span className="nr-ar text-4xl font-bold text-[#E2B54A]">{LAB_TRIGGERS.find((x) => x.id === trigger)?.symbol}</span>
+1123;1;#5eead4;<span className="nr-ar text-4xl font-bold text-[#5eead4]">{letter}</span>
+1125;1;#fef3c7;<h3 className="mt-5 font-display text-2xl text-[#fef3c7]">
+1128;2;#E2B54A #fef3c7;{discovery.counts && <span className="mt-2 inline-block rounded-full bg-[#E2B54A]/20 px-3 py-0.5 text-xs font-bold text-[#fef3c7]">{discovery.counts}</span>}
+1134;1;#E2B54A;<p className="text-[11px] text-[#E2B54A]">{discovery.surahRef}</p>
+1142;3;#E2B54A #0F4C3A #eab308;className="flex-1 rounded-2xl bg-[#E2B54A] py-3 text-xs font-bold text-[#0F4C3A] shadow hover:bg-[#eab308]"

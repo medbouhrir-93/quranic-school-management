@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/components/views/quran-studio.tsx",
+    "before": "36ef391dba502e40650fdfb52a5a941a5aa7a8fec1f4ee3038e6148767a6a03f",
+    "after": "5de2ae31786fc36bc6d7b28b5ff9d24c2e12439eb2b019c4d8235288eb7ec7b7"
+  },
+  {
+    "path": "src/components/studio/recitation-studio.tsx",
+    "before": "57a9c478077c569449796daffa4903dc7a6ffcdad5c74835a57a33b1764d0075",
+    "after": "ff360c8373db8e9a227d6018ce35f1b648396eafcb8fa89d017902d7299e6ab6"
+  }
+]

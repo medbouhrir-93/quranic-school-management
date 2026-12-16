@@ -1,0 +1,481 @@
+{
+    "_note":  "V5-6.71 — état de la troncature au moment du lot. Toute NOUVELLE coupe muette fait échouer tests/unit/truncation-guard.test.ts.",
+    "occurrences":  {
+                        "src/components/ahl-alquran/aq-dashboard.tsx":  [
+                                                                            {
+                                                                                "ligne":  729,
+                                                                                "extrait":  "{hStudents.slice(0, 6).map((st) =\u003e ("
+                                                                            }
+                                                                        ],
+                        "src/components/nourania/games.tsx":  [
+                                                                  {
+                                                                      "ligne":  237,
+                                                                      "extrait":  "const tiles = shuffle(bins.flatMap((group) =\u003e shuffle(config.pool.filter((item) =\u003e item.group === group)).slice(0, Math.ceil(8 / bins.length)))).slice(0, 8);"
+                                                                  }
+                                                              ],
+                        "src/components/nourania/tutor.tsx":  [
+                                                                  {
+                                                                      "ligne":  33,
+                                                                      "extrait":  "\u003cspan dir=\"rtl\" className=\"mt-2 flex flex-wrap gap-1.5\"\u003e{entry.focus.slice(0, 5).map((text) =\u003e \u003cspan key={text} className=\"rounded-lg bg-[#fbeeea] px-1.5\"\u003e\u003cAr s"
+                                                                  },
+                                                                  {
+                                                                      "ligne":  99,
+                                                                      "extrait":  "const recent = data.nouraniaResults.filter((row) =\u003e row.studentId === student.id \u0026\u0026 row.total \u003e 0).sort((a, b) =\u003e timeOf(b.createdAt) - timeOf(a.createdAt)).sli"
+                                                                  }
+                                                              ],
+                        "src/components/quran-games/arcade-games.tsx":  [
+                                                                            {
+                                                                                "ligne":  214,
+                                                                                "extrait":  "const deck = useMemo(() =\u003e shuffleArr(questions).slice(0, 8), [questions]);"
+                                                                            },
+                                                                            {
+                                                                                "ligne":  781,
+                                                                                "extrait":  "const deck = useMemo(() =\u003e shuffleArr(questions).slice(0, 9), [questions]);"
+                                                                            }
+                                                                        ],
+                        "src/components/quran-games/core-games.tsx":  [
+                                                                          {
+                                                                              "ligne":  162,
+                                                                              "extrait":  "{availableTopics.slice(0, 6).map((slug) =\u003e ("
+                                                                          },
+                                                                          {
+                                                                              "ligne":  485,
+                                                                              "extrait":  "{showClue \u0026\u0026 \u003cp className=\"mt-3 rounded-xl bg-[#E2B54A]/20 px-4 py-2 text-xs text-[#fef3c7]\"\u003e💡 {q.explanation.slice(0, 90)}…\u003c/p\u003e}"
+                                                                          },
+                                                                          {
+                                                                              "ligne":  548,
+                                                                              "extrait":  "const base = shuffleArr(questions).slice(0, 6);"
+                                                                          },
+                                                                          {
+                                                                              "ligne":  557,
+                                                                              "extrait":  "const dist = shuffleArr([...new Set(arabicPool.filter((w) =\u003e w !== missing))]).slice(0, 3);"
+                                                                          },
+                                                                          {
+                                                                              "ligne":  574,
+                                                                              "extrait":  "return shuffleArr([...base, ...wordBlanks]).slice(0, 8);"
+                                                                          },
+                                                                          {
+                                                                              "ligne":  692,
+                                                                              "extrait":  "return (dueOnly.length ? dueOnly : sorted).slice(0, 8);"
+                                                                          },
+                                                                          {
+                                                                              "ligne":  946,
+                                                                              "extrait":  "const deck = useMemo(() =\u003e shuffleArr(QALQALAH_ITEMS.filter((q) =\u003e q.difficulty \u003c= Math.max(2, difficulty))).slice(0, 8), [difficulty]);"
+                                                                          }
+                                                                      ],
+                        "src/components/quran-games/studio-and-admin.tsx":  [
+                                                                                {
+                                                                                    "ligne":  212,
+                                                                                    "extrait":  "const bankSample = data.qgQuestions.filter((q) =\u003e q.verified).slice(0, 6).map((q) =\u003e ({"
+                                                                                },
+                                                                                {
+                                                                                    "ligne":  322,
+                                                                                    "extrait":  "{QG_GAMES.slice(0, 13).map((g) =\u003e ("
+                                                                                },
+                                                                                {
+                                                                                    "ligne":  372,
+                                                                                    "extrait":  "{QG_GAMES.slice(0, 13).map((g) =\u003e \u003coption key={g.key} value={g.key}\u003e{gameTitle(g)}\u003c/option\u003e)}"
+                                                                                },
+                                                                                {
+                                                                                    "ligne":  656,
+                                                                                    "extrait":  "}).sort((a, b) =\u003e (a.acc ?? 100) - (b.acc ?? 100)).slice(0, 6);"
+                                                                                },
+                                                                                {
+                                                                                    "ligne":  879,
+                                                                                    "extrait":  "{stuSessions.slice(0, 6).map((s) =\u003e ("
+                                                                                }
+                                                                            ],
+                        "src/components/quran-games/world-and-hifz.tsx":  [
+                                                                              {
+                                                                                  "ligne":  219,
+                                                                                  "extrait":  ": shuffleArr(allQuestions.filter((q) =\u003e q.topicSlug === realm.topicSlug || realm.stage === 1)).slice(0, 5);"
+                                                                              },
+                                                                              {
+                                                                                  "ligne":  220,
+                                                                                  "extrait":  "const ready = missionQuestions.length \u003e= 3 ? missionQuestions : shuffleArr(allQuestions).slice(0, 5);"
+                                                                              }
+                                                                          ],
+                        "src/components/school-admin/academic-year-panel.tsx":  [
+                                                                                    {
+                                                                                        "ligne":  248,
+                                                                                        "extrait":  "`${json.message ?? \"\"}${skipped.length ? ` · ${skipped.slice(0, 3).map((row) =\u003e `${row.name ?? \"élève\"} : ${row.reason}`).join(\" · \")}` : \"\"}`,"
+                                                                                    }
+                                                                                ],
+                        "src/components/school-admin/audit-panel.tsx":  [
+                                                                            {
+                                                                                "ligne":  181,
+                                                                                "extrait":  "return text.length \u003e 600 ? `${text.slice(0, 600)}…` : text;"
+                                                                            }
+                                                                        ],
+                        "src/components/school-admin/replacements-calendar.tsx":  [
+                                                                                      {
+                                                                                          "ligne":  111,
+                                                                                          "extrait":  "{dayItems.slice(0, 3).map((item) =\u003e ("
+                                                                                      }
+                                                                                  ],
+                        "src/components/views/family.tsx":  [
+                                                                {
+                                                                    "ligne":  108,
+                                                                    "extrait":  "\u003cdiv className=\"grid gap-6 xl:grid-cols-[1fr_.9fr]\"\u003e\u003csection className=\"card p-5 sm:p-6\"\u003e\u003cSectionHeading eyebrow={t(\"Daily connection\")} title={t(\"Notifications"
+                                                                },
+                                                                {
+                                                                    "ligne":  110,
+                                                                    "extrait":  "\u003cdiv className=\"grid gap-6 lg:grid-cols-2\"\u003e\u003csection className=\"card p-5 sm:p-6\"\u003e\u003cSectionHeading eyebrow={t(\"Memorisation library\")} title={t(\"Surahs \u0026 passages "
+                                                                }
+                                                            ],
+                        "src/components/views/learning.tsx":  [
+                                                                  {
+                                                                      "ligne":  75,
+                                                                      "extrait":  "\u003csection className=\"card p-5 sm:p-6\"\u003e\u003cSectionHeading eyebrow={t(\"Spaced repetition\")} title={t(\"Smart Morajaa schedule\")} description={t(\"Urgency is recalculate"
+                                                                  },
+                                                                  {
+                                                                      "ligne":  90,
+                                                                      "extrait":  "{tab === \"homework\" \u0026\u0026 \u003cmotion.div key=\"homework\" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className=\"grid gap-6 xl:grid-cols-[1.3fr_.7fr]\""
+                                                                  }
+                                                              ],
+                        "src/components/views/overview.tsx":  [
+                                                                  {
+                                                                      "ligne":  140,
+                                                                      "extrait":  ".slice(0, 3);"
+                                                                  },
+                                                                  {
+                                                                      "ligne":  240,
+                                                                      "extrait":  "{data.events.filter((event) =\u003e event.startDate \u003e= date).sort((a, b) =\u003e a.startDate.localeCompare(b.startDate)).slice(0, 3).map((event) =\u003e ("
+                                                                  },
+                                                                  {
+                                                                      "ligne":  275,
+                                                                      "extrait":  ".slice(0, 3);"
+                                                                  },
+                                                                  {
+                                                                      "ligne":  354,
+                                                                      "extrait":  "const achievements = data.achievements.filter((item) =\u003e item.studentId === studentId).sort((a, b) =\u003e b.id - a.id).slice(0, 3);"
+                                                                  }
+                                                              ],
+                        "src/components/views/payment-follow-up.tsx":  [
+                                                                           {
+                                                                               "ligne":  143,
+                                                                               "extrait":  "{showLog \u0026\u0026 \u003cul className=\"mt-3 space-y-2\"\u003e{[...data.paymentReminders].sort((a, b) =\u003e b.createdAt.localeCompare(a.createdAt)).slice(0, 25).map((row) =\u003e {"
+                                                                           }
+                                                                       ],
+                        "src/components/views/quran-games.tsx":  [
+                                                                     {
+                                                                         "ligne":  88,
+                                                                         "extrait":  "}).sort((a, b) =\u003e b.weekXp - a.weekXp || b.avgAcc - a.avgAcc).slice(0, 6);"
+                                                                     },
+                                                                     {
+                                                                         "ligne":  373,
+                                                                         "extrait":  "{myMems.slice(0, 6).map((m) =\u003e ("
+                                                                     }
+                                                                 ],
+                        "src/components/views/students.tsx":  [
+                                                                  {
+                                                                      "ligne":  86,
+                                                                      "extrait":  "return\u003cModal open={!!student} onClose={onClose} title={student.name} description={`${student.admissionNo} · ${student.age} years · joined ${formatDate(student.j"
+                                                                  }
+                                                              ],
+                        "src/components/views/teaching.tsx":  [
+                                                                  {
+                                                                      "ligne":  62,
+                                                                      "extrait":  "{tab === \"reports\" \u0026\u0026 reportStudent \u0026\u0026 \u003cdiv className=\"space-y-5\"\u003e\u003cdiv className=\"card flex flex-col gap-3 p-4 sm:flex-row sm:items-center\"\u003e\u003cselect className=\"i"
+                                                                  }
+                                                              ],
+                        "src/app/api/academic-years/enrollments/route.ts":  [
+                                                                                {
+                                                                                    "ligne":  165,
+                                                                                    "extrait":  "note: body.note ? String(body.note).slice(0, 500) : null,"
+                                                                                }
+                                                                            ],
+                        "src/app/api/academic-years/registrations/route.ts":  [
+                                                                                  {
+                                                                                      "ligne":  204,
+                                                                                      "extrait":  "const note = body.note ? String(body.note).slice(0, 500) : null;"
+                                                                                  }
+                                                                              ],
+                        "src/app/api/ahl-alquran/attendance/justifications/[id]/route.ts":  [
+                                                                                                {
+                                                                                                    "ligne":  93,
+                                                                                                    "extrait":  "decisionNote: body.note ? String(body.note).slice(0, 500) : null,"
+                                                                                                },
+                                                                                                {
+                                                                                                    "ligne":  125,
+                                                                                                    "extrait":  "reason: body.note ? String(body.note).slice(0, 500) : null,"
+                                                                                                }
+                                                                                            ],
+                        "src/app/api/ahl-alquran/quizzes/route.ts":  [
+                                                                         {
+                                                                             "ligne":  396,
+                                                                             "extrait":  "const title = String(body.title ?? \"\").trim().slice(0, 120) || `Questionnaire ${aqToday()}`;"
+                                                                         },
+                                                                         {
+                                                                             "ligne":  466,
+                                                                             "extrait":  "const note = body.note ? String(body.note).slice(0, 500) : null;"
+                                                                         },
+                                                                         {
+                                                                             "ligne":  0,
+                                                                             "extrait":  "apercu: plan.items.slice(0, 5).map((item) =\u003e ({"
+                                                                         }
+                                                                     ],
+                        "src/app/api/attendance/justifications/[id]/route.ts":  [
+                                                                                    {
+                                                                                        "ligne":  80,
+                                                                                        "extrait":  "decisionNote: body.note ? String(body.note).slice(0, 500) : null,"
+                                                                                    },
+                                                                                    {
+                                                                                        "ligne":  115,
+                                                                                        "extrait":  "reason: body.note ? String(body.note).slice(0, 500) : null,"
+                                                                                    }
+                                                                                ],
+                        "src/app/api/audit/route.ts":  [
+                                                           {
+                                                               "ligne":  43,
+                                                               "extrait":  ".map((value) =\u003e value.trim().slice(0, 80))"
+                                                           },
+                                                           {
+                                                               "ligne":  45,
+                                                               "extrait":  ".slice(0, 12);"
+                                                           }
+                                                       ],
+                        "src/app/api/hifz-week/route.ts":  [
+                                                               {
+                                                                   "ligne":  95,
+                                                                   "extrait":  "label: String(row.label ?? \"\").slice(0, 120),"
+                                                               },
+                                                               {
+                                                                   "ligne":  293,
+                                                                   "extrait":  "focus: body.focus ? String(body.focus).slice(0, 200) : existing.focus,"
+                                                               },
+                                                               {
+                                                                   "ligne":  294,
+                                                                   "extrait":  "note: body.note === undefined ? existing.note : String(body.note).slice(0, 500),"
+                                                               },
+                                                               {
+                                                                   "ligne":  306,
+                                                                   "extrait":  "focus: body.focus ? String(body.focus).slice(0, 200) : null,"
+                                                               },
+                                                               {
+                                                                   "ligne":  307,
+                                                                   "extrait":  "note: body.note ? String(body.note).slice(0, 500) : null,"
+                                                               },
+                                                               {
+                                                                   "ligne":  415,
+                                                                   "extrait":  "const note = body.note === undefined ? session.note : String(body.note).slice(0, 500);"
+                                                               }
+                                                           ],
+                        "src/app/api/nourania/route.ts":  [
+                                                              {
+                                                                  "ligne":  51,
+                                                                  "extrait":  "{ role: \"user\", content: objective.slice(0, 600) },"
+                                                              },
+                                                              {
+                                                                  "ligne":  56,
+                                                                  "extrait":  "if (!response.ok) return { error: data.error?.message?.slice(0, 160) ?? `AI service error ${response.status}` };"
+                                                              },
+                                                              {
+                                                                  "ligne":  59,
+                                                                  "extrait":  "return { error: error instanceof Error ? error.message.slice(0, 160) : \"AI request failed\" };"
+                                                              },
+                                                              {
+                                                                  "ligne":  118,
+                                                                  "extrait":  "const details = (Array.isArray(body.details) ? body.details : []).slice(0, 60).flatMap((entry) =\u003e {"
+                                                              },
+                                                              {
+                                                                  "ligne":  121,
+                                                                  "extrait":  "return item ? [{ item: item.text, skill: item.skill as string, ok: detail.ok === true, lesson: item.lesson, ...(typeof detail.heard === \"string\" ? { heard: deta"
+                                                              },
+                                                              {
+                                                                  "ligne":  214,
+                                                                  "extrait":  "const values = { status, hidden, note: typeof body.note === \"string\" ? body.note.slice(0, 500) : null, reviewedBy: user.id, reviewedAt: new Date() };"
+                                                              },
+                                                              {
+                                                                  "ligne":  227,
+                                                                  "extrait":  "note: typeof body.note === \"string\" \u0026\u0026 body.note.trim() ? body.note.trim().slice(0, 300) : null, assignedBy: user.id,"
+                                                              },
+                                                              {
+                                                                  "ligne":  252,
+                                                                  "extrait":  "const title = String(body.title ?? \"\").trim().slice(0, 80);"
+                                                              },
+                                                              {
+                                                                  "ligne":  260,
+                                                                  "extrait":  "title, description: typeof body.description === \"string\" ? body.description.trim().slice(0, 300) || null : null, gameType, lessonIds, items,"
+                                                              },
+                                                              {
+                                                                  "ligne":  262,
+                                                                  "extrait":  "objective: typeof body.objective === \"string\" ? body.objective.trim().slice(0, 600) || null : null, shared: body.shared === true,"
+                                                              },
+                                                              {
+                                                                  "ligne":  300,
+                                                                  "extrait":  "const teams = (Array.isArray(body.teams) ? body.teams : []).slice(0, 6).map((entry) =\u003e {"
+                                                              },
+                                                              {
+                                                                  "ligne":  302,
+                                                                  "extrait":  "return { name: String(team.name ?? \"Team\").slice(0, 40), color: String(team.color ?? \"#2f6c50\").slice(0, 20), studentIds: (Array.isArray(team.studentIds) ? team"
+                                                              },
+                                                              {
+                                                                  "ligne":  306,
+                                                                  "extrait":  "const [competition] = await db.insert(nouraniaCompetitions).values({ title: String(body.title ?? \"Classroom game\").slice(0, 80), mode: \"team\", lessonIds, classI"
+                                                              }
+                                                          ],
+                        "src/app/api/nourania/speech/route.ts":  [
+                                                                     {
+                                                                         "ligne":  33,
+                                                                         "extrait":  "if (!response.ok) return Response.json({ error: data.error?.message?.slice(0, 160) ?? `Speech service error ${response.status}` }, { status: 502 });"
+                                                                     },
+                                                                     {
+                                                                         "ligne":  36,
+                                                                         "extrait":  "return Response.json({ error: error instanceof Error ? error.message.slice(0, 160) : \"Speech request failed\" }, { status: 502 });"
+                                                                     }
+                                                                 ],
+                        "src/app/api/quran-games/route.ts":  [
+                                                                 {
+                                                                     "ligne":  68,
+                                                                     "extrait":  "{ role: \"user\", content: prompt.slice(0, 600) },"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  73,
+                                                                     "extrait":  "if (!res.ok) return { error: data.error?.message?.slice(0, 140) ?? `AI status ${res.status}` };"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  76,
+                                                                     "extrait":  "return { error: err instanceof Error ? err.message.slice(0, 120) : \"AI unavailable\" };"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  110,
+                                                                     "extrait":  "? (body.details as { topicSlug?: string; ok?: boolean; responseMs?: number }[]).slice(0, 60).map((d) =\u003e ({"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  370,
+                                                                     "extrait":  "title: aiMeta.title ? String(aiMeta.title).slice(0, 80) : generated.title,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  371,
+                                                                     "extrait":  "description: aiMeta.description ? String(aiMeta.description).slice(0, 260) : generated.description,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  372,
+                                                                     "extrait":  "instructions: aiMeta.instructions ? String(aiMeta.instructions).slice(0, 300) : generated.instructions,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  373,
+                                                                     "extrait":  "scoringRules: aiMeta.scoringRules ? String(aiMeta.scoringRules).slice(0, 300) : generated.scoringRules,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  426,
+                                                                     "extrait":  "const title = String(body.title ?? \"\").trim().slice(0, 90);"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  439,
+                                                                     "extrait":  "description: String(body.description ?? \"\").slice(0, 400),"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  450,
+                                                                     "extrait":  "instructions: String(body.instructions ?? \"\").slice(0, 400),"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  451,
+                                                                     "extrait":  "scoringRules: String(body.scoringRules ?? \"\").slice(0, 400),"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  452,
+                                                                     "extrait":  "aiPrompt: body.aiPrompt ? String(body.aiPrompt).slice(0, 600) : null,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  488,
+                                                                     "extrait":  "title: `${orig.title} (Copy)`.slice(0, 90),"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  518,
+                                                                     "extrait":  "note: body.note ? String(body.note).slice(0, 300) : null,"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  560,
+                                                                     "extrait":  "const title = String(body.title ?? \"\").trim().slice(0, 70);"
+                                                                 },
+                                                                 {
+                                                                     "ligne":  561,
+                                                                     "extrait":  "const description = String(body.description ?? \"Awarded by your teacher for effort and accuracy.\").slice(0, 200);"
+                                                                 }
+                                                             ],
+                        "src/app/api/recordings/route.ts":  [
+                                                                {
+                                                                    "ligne":  45,
+                                                                    "extrait":  "const issueSummary = analysis.issues.slice(0, 3).map((issue) =\u003e `${issue.type} “${issue.expected || issue.received}”`).join(\"; \");"
+                                                                }
+                                                            ],
+                        "src/app/api/students/archive/route.ts":  [
+                                                                      {
+                                                                          "ligne":  34,
+                                                                          "extrait":  "const reason = String(body.reason ?? \"\").trim().slice(0, 500);"
+                                                                      }
+                                                                  ],
+                        "src/app/api/students/transfer/route.ts":  [
+                                                                       {
+                                                                           "ligne":  37,
+                                                                           "extrait":  "const reason = String(body.reason ?? \"\").trim().slice(0, 500);"
+                                                                       }
+                                                                   ],
+                        "src/app/api/studio/assessment/route.ts":  [
+                                                                       {
+                                                                           "ligne":  228,
+                                                                           "extrait":  "expected: finding.expected.slice(0, 400),"
+                                                                       },
+                                                                       {
+                                                                           "ligne":  229,
+                                                                           "extrait":  "received: finding.received ? finding.received.slice(0, 400) : null,"
+                                                                       },
+                                                                       {
+                                                                           "ligne":  323,
+                                                                           "extrait":  "const note = String(body.note ?? \"\").slice(0, 500);"
+                                                                       }
+                                                                   ],
+                        "src/app/api/studio/route.ts":  [
+                                                            {
+                                                                "ligne":  262,
+                                                                "extrait":  "source: String(body.source ?? \"studio\").slice(0, 60),"
+                                                            },
+                                                            {
+                                                                "ligne":  263,
+                                                                "extrait":  "code: String(body.code ?? \"error\").slice(0, 60),"
+                                                            },
+                                                            {
+                                                                "ligne":  264,
+                                                                "extrait":  "message: String(body.message ?? \"Unknown error\").slice(0, 400),"
+                                                            },
+                                                            {
+                                                                "ligne":  456,
+                                                                "extrait":  "source: String(body.source ?? \"studio\").slice(0, 60),"
+                                                            },
+                                                            {
+                                                                "ligne":  457,
+                                                                "extrait":  "code: String(body.code ?? \"error\").slice(0, 60),"
+                                                            },
+                                                            {
+                                                                "ligne":  458,
+                                                                "extrait":  "message: String(body.message ?? \"Unknown error\").slice(0, 400),"
+                                                            }
+                                                        ],
+                        "src/app/api/teacher-attendance/route.ts":  [
+                                                                        {
+                                                                            "ligne":  386,
+                                                                            "extrait":  "const note = String(body.note ?? \"\").slice(0, 500);"
+                                                                        },
+                                                                        {
+                                                                            "ligne":  525,
+                                                                            "extrait":  "const note = String(body.note ?? body.reason ?? \"\").slice(0, 500);"
+                                                                        },
+                                                                        {
+                                                                            "ligne":  636,
+                                                                            "extrait":  "const note = String(body.note ?? \"\").trim().slice(0, 500);"
+                                                                        }
+                                                                    ],
+                        "src/app/students/[id]/page.tsx":  [
+                                                               {
+                                                                   "ligne":  93,
+                                                                   "extrait":  "rows={dossier.attendanceRows.slice(0, 12).map((row) =\u003e [row.date, statusLabel(row.status), row.notes ?? \"—\"])}"
+                                                               },
+                                                               {
+                                                                   "ligne":  244,
+                                                                   "extrait":  "\u003ctd key={`${cellIndex}-${cell.slice(0, 8)}`} className=\"px-3 py-2\"\u003e{cell}\u003c/td\u003e"
+                                                               }
+                                                           ]
+                    }
+}

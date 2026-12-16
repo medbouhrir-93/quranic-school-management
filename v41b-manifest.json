@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/app/api/resources/[resource]/route.ts",
+    "before": "504d3297b7846be647bc4d7f2d3e145781243723e24c982ac1bdf47e2f67e1bc",
+    "after": "66f6ed541aca8a6431fcf968760da68cf8905aab60436f1280f87226d7e890f3"
+  },
+  {
+    "path": "src/app/api/ahl-alquran/records/route.ts",
+    "before": "0220c484264aa3a23d52c0465f1f074324feb04601bfd5e4ca9d4088378685a9",
+    "after": "58046240af5cb2ab6adf32ce3cf2bda80816d43fcf10c6040b0ae5c8c165547f"
+  }
+]

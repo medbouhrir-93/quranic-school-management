@@ -1,0 +1,63 @@
+CORRECTIF : src\lib\roles.ts  (noyau des roles, V5-6.65 -> V5-7.04)
+===================================================================
+
+CE FICHIER REMPLACE
+-------------------
+    C:\Projects\Quranic-School-Management\src\lib\roles.ts
+
+VOTRE VERSION ACTUELLE
+----------------------
+8 exports, jusqu'a V5-6.65 :
+    RoleRecord, rolesAvailable, resetRolesCache, effectivePermissions,
+    listRoles, SaveResult, saveRolePermissions, resetRole
+
+CETTE VERSION
+-------------
+18 exports, jusqu'a V5-7.04. Les 8 ci-dessus y sont TOUS, avec les memes
+signatures. Il n'y a donc rien a perdre : les lots suivants AJOUTENT,
+ils ne retirent pas.
+
+Ce qui est ajoute :
+    V5-7.01  roleKnown, createRole, duplicateRole, archiveRole, restoreRole
+             + les garde-fous : reachOf, beyondReach, lastManagerGuard, holdersOf
+               (anti-escalade : on n'accorde pas un droit qu'on ne detient pas ;
+                on ne peut pas retirer le dernier role qui gere les roles)
+    V5-7.04  listTemplates, assignmentsOf
+             + le filtre `is_template` dans listRoles
+
+CE DONT CE FICHIER DEPEND
+-------------------------
+Trois imports, tous deja presents chez vous (verifie) :
+    @/db                        -> pool
+    @/lib/school-access         -> writeAudit, School
+    @/lib/permissions           -> diffPermissions, parsePermissions,
+                                   permissionsFor, rolesForSchool
+
+ET UNE CONDITION EN BASE
+------------------------
+`roleKnown` lit les colonnes `status` et `is_template` de la table `roles`.
+Elles arrivent avec la migration 0031, que vous avez DEJA appliquee
+(journal : 33 lignes, 0031 a 0034). Rien a faire.
+
+LES 4 GESTES
+------------
+1. copier le fichier :
+       Copy-Item .\correctif-roles\roles.ts .\src\lib\roles.ts -Force
+   (ou, a la main : ouvrir correctif-roles\roles.ts, tout selectionner,
+    copier, puis coller dans src\lib\roles.ts et enregistrer)
+
+2. verifier -- doit etre SILENCIEUX :
+       npm run typecheck
+
+3. lancer :
+       npm run lint
+       npm run dev
+
+4. a l'ecran :
+       Ecole > Roles et permissions
+   Le panneau "Qui travaille ou" apparait en bas, sous "Comptes et acces".
+
+SI LE TYPECHECK SIGNALE AUTRE CHOSE
+-----------------------------------
+Envoyez les 10 premieres lignes. Ne corrigez rien au hasard : chaque erreur
+en cascade vient presque toujours d'une seule cause.
