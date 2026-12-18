@@ -134,9 +134,16 @@ export const LEGACY_TARGETS: Readonly<Record<string, { view: string; section: st
   teaching: { view: "school", section: "teaching" },
 };
 
-/** Le rôle peut-il ouvrir l'entrée ? */
-export function canSeeGroup(group: NavGroup, role: NavRole): boolean {
-  return group.roles.includes(role);
+/**
+ * Les rôles que la carte nomme. Un rôle hors de cette liste est un rôle
+ * **personnalisé**, créé par une école depuis la migration 0031 : il n'a pas sa
+ * place dans une liste écrite avant lui, et c'est son droit qui doit l'ouvrir.
+ */
+const KNOWN_ROLES = new Set<string>(["admin", "teacher", "parent", "student"]);
+
+/** Le rôle peut-il ouvrir l'entrée ? (liste de la carte) */
+export function canSeeGroup(group: NavGroup, role: string): boolean {
+  return group.roles.includes(role as NavRole);
 }
 
 /**
@@ -146,11 +153,18 @@ export function canSeeGroup(group: NavGroup, role: NavRole): boolean {
  * reproduit exactement la navigation du lot 6.63. Dès que l'école a configuré ses
  * rôles, c'est le tableau reçu du serveur qui décide — et lui seul.
  */
-export function canOpenGroup(group: NavGroup, role: NavRole, granted?: readonly string[] | null): boolean {
-  if (!canSeeGroup(group, role)) return false;
-  if (!group.permission) return true;
-  const set = granted ?? permissionsFor(role, null);
-  return set.includes(group.permission);
+export function canOpenGroup(group: NavGroup, role: string, granted?: readonly string[] | null): boolean {
+  const personnalise = !KNOWN_ROLES.has(role);
+  if (group.permission) {
+    // V5-7.03 — Quand le serveur a envoyé les droits réels, **ce sont eux qui
+    // décident**, pour tous les rôles. Un rôle personnalisé n'est pas dans les
+    // listes de la carte : le nom du rôle ne peut donc plus être la règle.
+    if (granted) return granted.includes(group.permission);
+    if (personnalise) return false;
+    return canSeeGroup(group, role) && permissionsFor(role, null).includes(group.permission);
+  }
+  // Entrée sans droit dédié : elle reste réservée aux rôles que la carte nomme.
+  return !personnalise && canSeeGroup(group, role);
 }
 
 /** L'entrée, par identifiant. `null` si elle n'existe pas. */
@@ -159,18 +173,22 @@ export function groupById(id: string): NavGroup | null {
 }
 
 /** Les entrées visibles pour un rôle, dans l'ordre de la carte. */
-export function groupsForRole(role: NavRole, granted?: readonly string[] | null): NavGroup[] {
+export function groupsForRole(role: string, granted?: readonly string[] | null): NavGroup[] {
   return NAV_GROUPS.filter((group) => canOpenGroup(group, role, granted));
 }
 
 /** Les sections d'une entrée visibles pour un rôle (toutes si l'entrée n'en a pas). */
-export function sectionsForRole(group: NavGroup, role: NavRole): NavSection[] {
+export function sectionsForRole(group: NavGroup, role: string): NavSection[] {
   const sections = group.sections ?? [];
-  return sections.filter((section) => (section.roles ?? group.roles).includes(role));
+  // Un rôle personnalisé n'a pas de section à son nom : s'il peut ouvrir
+  // l'entrée, il en voit les sections. L'inverse — ouvrir une entrée vide —
+  // serait un écran sans contenu, donc un défaut déguisé en succès.
+  if (!KNOWN_ROLES.has(role)) return sections;
+  return sections.filter((section) => (section.roles ?? group.roles).includes(role as NavRole));
 }
 
 /** Première section accessible — la section par défaut d'une entrée. */
-export function defaultSectionId(group: NavGroup, role: NavRole): string | null {
+export function defaultSectionId(group: NavGroup, role: string): string | null {
   return sectionsForRole(group, role)[0]?.id ?? null;
 }
 

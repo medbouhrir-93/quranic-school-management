@@ -1,8 +1,10 @@
 import { getAqUser } from "@/lib/ahl-alquran/auth";
 import { getCurrentUser } from "@/lib/auth";
-import { holdsPermission } from "@/lib/server-permissions";
-import { emailTaken, listAccounts, revokeAccountSessions, setAccountStatus, type IdentitySchool } from "@/lib/identity-store";
+import { holdsPermission, permissionsForSchool } from "@/lib/server-permissions";
+import { createAccount, emailTaken, listAccounts, revokeAccountSessions, setAccountStatus, type IdentitySchool } from "@/lib/identity-store";
 import { isAccountStatus } from "@/lib/identity";
+import { effectivePermissions, listRoles, listTemplates } from "@/lib/roles";
+import { validateSchoolAccount } from "@/lib/school-user-validation";
 
 /**
  * V5-6.74 — Les comptes et leurs accès, côté serveur.
@@ -48,7 +50,15 @@ export async function GET(request: Request) {
   if (auth.error) return auth.error;
 
   const accounts = await listAccounts(school);
-  return Response.json({ school, accounts });
+  // Le catalogue de rôles, en version légère : le formulaire « Nouveau compte »
+  // du panneau y choisit son rôle. Assez pour choisir, pas assez pour en copier
+  // la configuration — le détail des droits reste derrière `roles.manage`.
+  const roles = school === "otrojah"
+    ? (await listRoles(school)).map(({ roleKey, displayName, status, isTemplate }) => ({
+        roleKey, displayName: displayName ?? null, status: status ?? "active", isTemplate: isTemplate ?? false,
+      }))
+    : [];
+  return Response.json({ school, accounts, roles });
 }
 
 export async function POST(request: Request) {
@@ -60,8 +70,14 @@ export async function POST(request: Request) {
 
   const auth = await authorize(school);
   if (auth.error) return auth.error;
+  // `create` et `check-email` ne visent pas de compte existant : la validation
+  // de l'identifiant ne concerne que les gestes qui portent sur un compte.
   const userId = Number(body.userId);
-  if (!Number.isSafeInteger(userId) || userId <= 0) return Response.json({ error: "A valid account id is required." }, { status: 400 });
+  const viseUnCompte = body.action === "suspend" || body.action === "activate"
+    || body.action === "revoke-sessions" || body.action === "set-status";
+  if (viseUnCompte && (!Number.isSafeInteger(userId) || userId <= 0)) {
+    return Response.json({ error: "A valid account id is required." }, { status: 400 });
+  }
 
   if (body.action === "suspend" || body.action === "activate") {
     const status = body.action === "suspend" ? "suspended" : "active";
@@ -89,6 +105,57 @@ export async function POST(request: Request) {
     const email = String((body as { email?: string }).email ?? "");
     if (!email) return Response.json({ error: "An email is required." }, { status: 400 });
     return Response.json({ email, taken: await emailTaken(school, email, Number(body.userId) || null) });
+  }
+
+  if (body.action === "create") {
+    // V1 comptes — l'admin crée le compte, le système crée le mot de passe
+    // temporaire. Trois refus avant l'écriture : entrée invalide, rôle
+    // inassignable, escalade de droits.
+    if (school !== "otrojah") {
+      return Response.json({ error: "Account creation is available for the main school only." }, { status: 400 });
+    }
+    const input = body as { name?: string; email?: string; role?: string; phone?: string; language?: string };
+    const compte = validateSchoolAccount(input.name, input.email);
+    if (!compte) return Response.json({ error: "A name and a valid email address are required." }, { status: 400 });
+
+    const language = input.language === "fr" || input.language === "ar" || input.language === "en" ? input.language : "en";
+    const roleKey = String(input.role ?? "");
+    const catalogue = await listRoles("otrojah");
+    const role = catalogue.find((r) => r.roleKey === roleKey);
+    if (!role) {
+      // `listRoles` écarte les modèles — ils se clonent, ils ne s'attribuent
+      // pas. Quand la clé déposée est celle d'un modèle, on le dit au lieu de
+      // parler de rôle inconnu : le refus est le même, l'explication ne l'est pas.
+      const modeles = await listTemplates("otrojah");
+      if (modeles.some((m) => m.roleKey === roleKey)) {
+        return Response.json({ error: "A template is cloned, never assigned." }, { status: 400 });
+      }
+      return Response.json({ error: "Unknown role." }, { status: 400 });
+    }
+    if (role.status === "archived") return Response.json({ error: "An archived role can no longer be assigned." }, { status: 400 });
+
+    // Anti-escalade : on n'offre jamais un droit que l'on ne détient pas soi-même.
+    const detenus = await permissionsForSchool("otrojah", auth.actor.role);
+    const promis = await effectivePermissions("otrojah", roleKey);
+    const exces = promis.filter((permission) => !detenus.includes(permission));
+    if (exces.length > 0) {
+      return Response.json(
+        { error: "You cannot grant rights you do not hold.", reason: "escalation", missing: exces },
+        { status: 403 },
+      );
+    }
+
+    const result = await createAccount({
+      school, name: compte.name, email: compte.email, role: roleKey,
+      phone: typeof input.phone === "string" && input.phone.trim() ? input.phone.trim() : null,
+      language, actor: auth.actor,
+    });
+    if (!result.ok) return Response.json({ error: result.error, reason: result.reason }, { status: result.status });
+    // tempPassword ne part qu'ici, une fois, vers l'écran qui l'affichera.
+    return Response.json(
+      { ok: true, userId: result.userId, tempPassword: result.tempPassword, accounts: await listAccounts(school) },
+      { status: 201 },
+    );
   }
 
   return Response.json({ error: "Unknown action." }, { status: 400 });

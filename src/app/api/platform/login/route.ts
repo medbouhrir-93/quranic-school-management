@@ -36,7 +36,18 @@ export async function POST(request: Request) {
     // Trace d'entrée, si la colonne existe dans cette installation : une
     // installation plus ancienne ne doit pas voir sa connexion échouer pour ça.
     await pool.query("UPDATE platform_users SET last_login_at = now() WHERE id = $1", [user.id]).catch(() => undefined);
-    return Response.json({ ok: true, redirect: "/portal" });
+    // V1 comptes — une clé temporaire impose son remplacement avant tout le reste.
+    // La lecture tolère une base sans migration 0035 : la connexion reste ouverte.
+    const flag = await pool.query<{ must: boolean | null }>(
+      `select u.must_change_password as must
+         from migration_identity_map m
+         join users u on u.id = m.source_user_id
+        where m.platform_user_id = $1 and m.source_system = 'otrojah'
+        limit 1`,
+      [user.id],
+    ).catch(() => null);
+    const mustChangePassword = flag?.rows[0]?.must === true;
+    return Response.json({ ok: true, mustChangePassword, redirect: mustChangePassword ? "/changer-mot-de-passe" : "/portal" });
   } catch (error) {
     console.error("Platform login failed", error);
     return Response.json({ error: "Connexion indisponible." }, { status: 500 });

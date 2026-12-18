@@ -170,7 +170,6 @@ export const RAW_HEX_BUDGET: Readonly<Record<string, number>> = {
   "src/components/finance/person-finance.tsx": 16,
   "src/components/finance/receipt-modal.tsx": 12,
   "src/components/finance/school-finance-management.tsx": 0,
-  "src/components/identity/account-access-panel.tsx": 45,
   "src/components/learning/sunday-overview-panel.tsx": 37,
   "src/components/learning/weekly-hifz-panel.tsx": 25,
   "src/components/nourania/compete.tsx": 38,
@@ -223,7 +222,7 @@ export const RAW_HEX_BUDGET: Readonly<Record<string, number>> = {
  * Somme des budgets ci-dessus : le total ne peut pas non plus augmenter, même
  * si un fichier baisse et qu'un autre monte du même montant.
  */
-export const RAW_HEX_TOTAL_BUDGET = 3751;
+export const RAW_HEX_TOTAL_BUDGET = 3703;
 
 /** Vrai quand le fichier est l'un des écrans exemplaires. */
 export function isProtectedFile(path: string): boolean {

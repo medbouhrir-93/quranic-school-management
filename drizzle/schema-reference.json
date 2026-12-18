@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "genere_le": "2026-12-07T21:19:12.135Z",
+  "genere_le": "2026-12-18T20:20:47.909Z",
   "objets": [
     {
       "cle": "check|academic_years|CHECK ((length(btrim(label)) > 0))",
@@ -276,11 +276,53 @@
       "definition": "CHECK ((status = ANY (ARRAY['scheduled', 'done', 'missed'])))"
     },
     {
+      "cle": "check|identity_decisions|CHECK (((decision <> 'rattacher') OR (platform_user_id IS NOT NULL)))",
+      "nature": "check",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_target_check",
+      "definition": "CHECK (((decision <> 'rattacher') OR (platform_user_id IS NOT NULL)))"
+    },
+    {
+      "cle": "check|identity_decisions|CHECK ((decision = ANY (ARRAY['rattacher', 'creer', 'ignorer'])))",
+      "nature": "check",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_decision_check",
+      "definition": "CHECK ((decision = ANY (ARRAY['rattacher', 'creer', 'ignorer'])))"
+    },
+    {
+      "cle": "check|identity_decisions|CHECK ((kind = ANY (ARRAY['email-partagee', 'telephone-partage', 'empreinte-inconnue', 'correspondance-orpheline', 'nom-proche'])))",
+      "nature": "check",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_kind_check",
+      "definition": "CHECK ((kind = ANY (ARRAY['email-partagee', 'telephone-partage', 'empreinte-inconnue', 'correspondance-orpheline', 'nom-proche'])))"
+    },
+    {
+      "cle": "check|identity_decisions|CHECK ((source_system ~ '^[a-z_]{3,32}$'))",
+      "nature": "check",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_source_system_check",
+      "definition": "CHECK ((source_system ~ '^[a-z_]{3,32}$'))"
+    },
+    {
       "cle": "check|payments|CHECK ((((status = 'cancelled') AND (cancelled_at IS NOT NULL) AND (cancelled_by IS NOT NULL) AND (cancel_reason IS NOT NULL) AND (length(btrim(cancel_reason)) >= 10)) OR ((status <> 'cancelled') AND (cancelled_at IS NULL) AND (cancelled_by IS NULL) AND (cancel_reason IS NULL) AND (status_before_cancel IS NULL))))",
       "nature": "check",
       "table": "payments",
       "nom": "payments_cancellation_check",
       "definition": "CHECK ((((status = 'cancelled') AND (cancelled_at IS NOT NULL) AND (cancelled_by IS NOT NULL) AND (cancel_reason IS NOT NULL) AND (length(btrim(cancel_reason)) >= 10)) OR ((status <> 'cancelled') AND (cancelled_at IS NULL) AND (cancelled_by IS NULL) AND (cancel_reason IS NULL) AND (status_before_cancel IS NULL))))"
+    },
+    {
+      "cle": "check|programs|CHECK ((key ~ '^[a-z0-9-]{2,40}$'))",
+      "nature": "check",
+      "table": "programs",
+      "nom": "programs_key_format",
+      "definition": "CHECK ((key ~ '^[a-z0-9-]{2,40}$'))"
+    },
+    {
+      "cle": "check|programs|CHECK ((status = ANY (ARRAY['active', 'inactive', 'archived'])))",
+      "nature": "check",
+      "table": "programs",
+      "nom": "programs_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['active', 'inactive', 'archived'])))"
     },
     {
       "cle": "check|recordings|CHECK (((to_ayah IS NULL) OR (to_ayah >= ayah)))",
@@ -290,11 +332,32 @@
       "definition": "CHECK (((to_ayah IS NULL) OR (to_ayah >= ayah)))"
     },
     {
-      "cle": "check|roles|CHECK ((role_key = ANY (ARRAY['admin', 'teacher', 'parent', 'student'])))",
+      "cle": "check|role_assignment_scopes|CHECK ((scope_type = ANY (ARRAY['halaqa', 'group', 'students', 'family'])))",
+      "nature": "check",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_scope_type_check",
+      "definition": "CHECK ((scope_type = ANY (ARRAY['halaqa', 'group', 'students', 'family'])))"
+    },
+    {
+      "cle": "check|role_assignments|CHECK (((status <> 'revoked') OR (revoked_at IS NOT NULL)))",
+      "nature": "check",
+      "table": "role_assignments",
+      "nom": "role_assignments_revoked_check",
+      "definition": "CHECK (((status <> 'revoked') OR (revoked_at IS NOT NULL)))"
+    },
+    {
+      "cle": "check|role_assignments|CHECK ((status = ANY (ARRAY['active', 'suspended', 'revoked'])))",
+      "nature": "check",
+      "table": "role_assignments",
+      "nom": "role_assignments_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['active', 'suspended', 'revoked'])))"
+    },
+    {
+      "cle": "check|roles|CHECK ((role_key ~ '^[a-z0-9-]{2,40}$'))",
       "nature": "check",
       "table": "roles",
-      "nom": "roles_role_key_check",
-      "definition": "CHECK ((role_key = ANY (ARRAY['admin', 'teacher', 'parent', 'student'])))"
+      "nom": "roles_role_key_format",
+      "definition": "CHECK ((role_key ~ '^[a-z0-9-]{2,40}$'))"
     },
     {
       "cle": "check|roles|CHECK ((school = ANY (ARRAY['otrojah', 'ahl-alquran'])))",
@@ -302,6 +365,13 @@
       "table": "roles",
       "nom": "roles_school_check",
       "definition": "CHECK ((school = ANY (ARRAY['otrojah', 'ahl-alquran'])))"
+    },
+    {
+      "cle": "check|roles|CHECK ((status = ANY (ARRAY['active', 'archived'])))",
+      "nature": "check",
+      "table": "roles",
+      "nom": "roles_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['active', 'archived'])))"
     },
     {
       "cle": "check|schema_migrations|CHECK (((verifie = false) OR (preuve = ANY (ARRAY['execution', 'objet']))))",
@@ -1396,6 +1466,20 @@
       "definition": "FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE"
     },
     {
+      "cle": "cle-etrangere|role_assignment_scopes|FOREIGN KEY (assignment_id) REFERENCES role_assignments(id) ON DELETE CASCADE",
+      "nature": "cle-etrangere",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_assignment_id_fkey",
+      "definition": "FOREIGN KEY (assignment_id) REFERENCES role_assignments(id) ON DELETE CASCADE"
+    },
+    {
+      "cle": "cle-etrangere|role_assignments|FOREIGN KEY (program_id) REFERENCES programs(id) ON DELETE CASCADE",
+      "nature": "cle-etrangere",
+      "table": "role_assignments",
+      "nom": "role_assignments_program_id_fkey",
+      "definition": "FOREIGN KEY (program_id) REFERENCES programs(id) ON DELETE CASCADE"
+    },
+    {
       "cle": "cle-etrangere|role_permissions|FOREIGN KEY (school, role_key) REFERENCES roles(school, role_key) ON DELETE CASCADE",
       "nature": "cle-etrangere",
       "table": "role_permissions",
@@ -1970,6 +2054,13 @@
       "definition": "PRIMARY KEY (id)"
     },
     {
+      "cle": "cle-primaire|identity_decisions|PRIMARY KEY (id)",
+      "nature": "cle-primaire",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
       "cle": "cle-primaire|learning_plans|PRIMARY KEY (id)",
       "nature": "cle-primaire",
       "table": "learning_plans",
@@ -2096,6 +2187,13 @@
       "definition": "PRIMARY KEY (id)"
     },
     {
+      "cle": "cle-primaire|programs|PRIMARY KEY (id)",
+      "nature": "cle-primaire",
+      "table": "programs",
+      "nom": "programs_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
       "cle": "cle-primaire|qg_assignments|PRIMARY KEY (id)",
       "nature": "cle-primaire",
       "table": "qg_assignments",
@@ -2177,6 +2275,20 @@
       "nature": "cle-primaire",
       "table": "revisions",
       "nom": "revisions_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "cle": "cle-primaire|role_assignment_scopes|PRIMARY KEY (id)",
+      "nature": "cle-primaire",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "cle": "cle-primaire|role_assignments|PRIMARY KEY (id)",
+      "nature": "cle-primaire",
+      "table": "role_assignments",
+      "nom": "role_assignments_pkey",
       "definition": "PRIMARY KEY (id)"
     },
     {
@@ -5295,6 +5407,76 @@
       "definition": "to_ayah integer"
     },
     {
+      "cle": "colonne|identity_decisions|decided_at timestamp with time zone [not null, default now()]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "decided_at",
+      "definition": "decided_at timestamp with time zone [not null, default now()]"
+    },
+    {
+      "cle": "colonne|identity_decisions|decided_by integer",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "decided_by",
+      "definition": "decided_by integer"
+    },
+    {
+      "cle": "colonne|identity_decisions|decision text [not null]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "decision",
+      "definition": "decision text [not null]"
+    },
+    {
+      "cle": "colonne|identity_decisions|id integer [not null, default nextval('identity_decisions_id_seq'::regclass)]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "id",
+      "definition": "id integer [not null, default nextval('identity_decisions_id_seq'::regclass)]"
+    },
+    {
+      "cle": "colonne|identity_decisions|kind text [not null]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "kind",
+      "definition": "kind text [not null]"
+    },
+    {
+      "cle": "colonne|identity_decisions|note text",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "note",
+      "definition": "note text"
+    },
+    {
+      "cle": "colonne|identity_decisions|platform_user_id uuid",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "platform_user_id",
+      "definition": "platform_user_id uuid"
+    },
+    {
+      "cle": "colonne|identity_decisions|school_id integer",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "school_id",
+      "definition": "school_id integer"
+    },
+    {
+      "cle": "colonne|identity_decisions|source_system text [not null]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "source_system",
+      "definition": "source_system text [not null]"
+    },
+    {
+      "cle": "colonne|identity_decisions|source_user_id bigint [not null]",
+      "nature": "colonne",
+      "table": "identity_decisions",
+      "nom": "source_user_id",
+      "definition": "source_user_id bigint [not null]"
+    },
+    {
       "cle": "colonne|learning_plans|daily_new_ayahs integer [not null, default 3]",
       "nature": "colonne",
       "table": "learning_plans",
@@ -6639,6 +6821,76 @@
       "definition": "school text [not null]"
     },
     {
+      "cle": "colonne|programs|audience jsonb",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "audience",
+      "definition": "audience jsonb"
+    },
+    {
+      "cle": "colonne|programs|created_at timestamp with time zone [not null, default now()]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "created_at",
+      "definition": "created_at timestamp with time zone [not null, default now()]"
+    },
+    {
+      "cle": "colonne|programs|id integer [not null, default nextval('programs_id_seq'::regclass)]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "id",
+      "definition": "id integer [not null, default nextval('programs_id_seq'::regclass)]"
+    },
+    {
+      "cle": "colonne|programs|key text [not null]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "key",
+      "definition": "key text [not null]"
+    },
+    {
+      "cle": "colonne|programs|kind text [not null, default 'pedagogique']",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "kind",
+      "definition": "kind text [not null, default 'pedagogique']"
+    },
+    {
+      "cle": "colonne|programs|modules jsonb [not null, default '[]'::jsonb]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "modules",
+      "definition": "modules jsonb [not null, default '[]'::jsonb]"
+    },
+    {
+      "cle": "colonne|programs|name jsonb [not null]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "name",
+      "definition": "name jsonb [not null]"
+    },
+    {
+      "cle": "colonne|programs|position integer [not null, default 0]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "position",
+      "definition": "position integer [not null, default 0]"
+    },
+    {
+      "cle": "colonne|programs|status text [not null, default 'active']",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "status",
+      "definition": "status text [not null, default 'active']"
+    },
+    {
+      "cle": "colonne|programs|updated_at timestamp with time zone [not null, default now()]",
+      "nature": "colonne",
+      "table": "programs",
+      "nom": "updated_at",
+      "definition": "updated_at timestamp with time zone [not null, default now()]"
+    },
+    {
       "cle": "colonne|qg_assignments|assigned_by integer",
       "nature": "colonne",
       "table": "qg_assignments",
@@ -7815,6 +8067,111 @@
       "definition": "title text [not null]"
     },
     {
+      "cle": "colonne|role_assignment_scopes|assignment_id integer [not null]",
+      "nature": "colonne",
+      "table": "role_assignment_scopes",
+      "nom": "assignment_id",
+      "definition": "assignment_id integer [not null]"
+    },
+    {
+      "cle": "colonne|role_assignment_scopes|created_at timestamp with time zone [not null, default now()]",
+      "nature": "colonne",
+      "table": "role_assignment_scopes",
+      "nom": "created_at",
+      "definition": "created_at timestamp with time zone [not null, default now()]"
+    },
+    {
+      "cle": "colonne|role_assignment_scopes|id integer [not null, default nextval('role_assignment_scopes_id_seq'::regclass)]",
+      "nature": "colonne",
+      "table": "role_assignment_scopes",
+      "nom": "id",
+      "definition": "id integer [not null, default nextval('role_assignment_scopes_id_seq'::regclass)]"
+    },
+    {
+      "cle": "colonne|role_assignment_scopes|scope_ref text [not null]",
+      "nature": "colonne",
+      "table": "role_assignment_scopes",
+      "nom": "scope_ref",
+      "definition": "scope_ref text [not null]"
+    },
+    {
+      "cle": "colonne|role_assignment_scopes|scope_type text [not null]",
+      "nature": "colonne",
+      "table": "role_assignment_scopes",
+      "nom": "scope_type",
+      "definition": "scope_type text [not null]"
+    },
+    {
+      "cle": "colonne|role_assignments|granted_at timestamp with time zone [not null, default now()]",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "granted_at",
+      "definition": "granted_at timestamp with time zone [not null, default now()]"
+    },
+    {
+      "cle": "colonne|role_assignments|granted_by uuid",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "granted_by",
+      "definition": "granted_by uuid"
+    },
+    {
+      "cle": "colonne|role_assignments|id integer [not null, default nextval('role_assignments_id_seq'::regclass)]",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "id",
+      "definition": "id integer [not null, default nextval('role_assignments_id_seq'::regclass)]"
+    },
+    {
+      "cle": "colonne|role_assignments|note text",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "note",
+      "definition": "note text"
+    },
+    {
+      "cle": "colonne|role_assignments|platform_user_id uuid [not null]",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "platform_user_id",
+      "definition": "platform_user_id uuid [not null]"
+    },
+    {
+      "cle": "colonne|role_assignments|program_id integer [not null]",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "program_id",
+      "definition": "program_id integer [not null]"
+    },
+    {
+      "cle": "colonne|role_assignments|revoked_at timestamp with time zone",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "revoked_at",
+      "definition": "revoked_at timestamp with time zone"
+    },
+    {
+      "cle": "colonne|role_assignments|revoked_by uuid",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "revoked_by",
+      "definition": "revoked_by uuid"
+    },
+    {
+      "cle": "colonne|role_assignments|role_key text [not null]",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "role_key",
+      "definition": "role_key text [not null]"
+    },
+    {
+      "cle": "colonne|role_assignments|status text [not null, default 'active']",
+      "nature": "colonne",
+      "table": "role_assignments",
+      "nom": "status",
+      "definition": "status text [not null, default 'active']"
+    },
+    {
       "cle": "colonne|role_permissions|created_at timestamp with time zone [not null, default now()]",
       "nature": "colonne",
       "table": "role_permissions",
@@ -7878,6 +8235,20 @@
       "definition": "id integer [not null, default nextval('roles_id_seq'::regclass)]"
     },
     {
+      "cle": "colonne|roles|is_template boolean [not null, default false]",
+      "nature": "colonne",
+      "table": "roles",
+      "nom": "is_template",
+      "definition": "is_template boolean [not null, default false]"
+    },
+    {
+      "cle": "colonne|roles|position integer [not null, default 0]",
+      "nature": "colonne",
+      "table": "roles",
+      "nom": "position",
+      "definition": "position integer [not null, default 0]"
+    },
+    {
       "cle": "colonne|roles|role_key text [not null]",
       "nature": "colonne",
       "table": "roles",
@@ -7890,6 +8261,13 @@
       "table": "roles",
       "nom": "school",
       "definition": "school text [not null]"
+    },
+    {
+      "cle": "colonne|roles|status text [not null, default 'active']",
+      "nature": "colonne",
+      "table": "roles",
+      "nom": "status",
+      "definition": "status text [not null, default 'active']"
     },
     {
       "cle": "colonne|roles|updated_at timestamp with time zone [not null, default now()]",
@@ -10083,6 +10461,13 @@
       "definition": "last_login_at timestamp with time zone"
     },
     {
+      "cle": "colonne|users|must_change_password boolean [not null, default false]",
+      "nature": "colonne",
+      "table": "users",
+      "nom": "must_change_password",
+      "definition": "must_change_password boolean [not null, default false]"
+    },
+    {
       "cle": "colonne|users|name text [not null]",
       "nature": "colonne",
       "table": "users",
@@ -12085,6 +12470,48 @@
       "definition": "NOT NULL target_ayahs"
     },
     {
+      "cle": "exclusion|identity_decisions|NOT NULL decided_at",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_decided_at_not_null",
+      "definition": "NOT NULL decided_at"
+    },
+    {
+      "cle": "exclusion|identity_decisions|NOT NULL decision",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_decision_not_null",
+      "definition": "NOT NULL decision"
+    },
+    {
+      "cle": "exclusion|identity_decisions|NOT NULL id",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "cle": "exclusion|identity_decisions|NOT NULL kind",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_kind_not_null",
+      "definition": "NOT NULL kind"
+    },
+    {
+      "cle": "exclusion|identity_decisions|NOT NULL source_system",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_source_system_not_null",
+      "definition": "NOT NULL source_system"
+    },
+    {
+      "cle": "exclusion|identity_decisions|NOT NULL source_user_id",
+      "nature": "exclusion",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_source_user_id_not_null",
+      "definition": "NOT NULL source_user_id"
+    },
+    {
       "cle": "exclusion|learning_plans|NOT NULL daily_new_ayahs",
       "nature": "exclusion",
       "table": "learning_plans",
@@ -13079,6 +13506,69 @@
       "definition": "NOT NULL school"
     },
     {
+      "cle": "exclusion|programs|NOT NULL \"position\"",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_position_not_null",
+      "definition": "NOT NULL \"position\""
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL created_at",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_created_at_not_null",
+      "definition": "NOT NULL created_at"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL id",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL key",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_key_not_null",
+      "definition": "NOT NULL key"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL kind",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_kind_not_null",
+      "definition": "NOT NULL kind"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL modules",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_modules_not_null",
+      "definition": "NOT NULL modules"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL name",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_name_not_null",
+      "definition": "NOT NULL name"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL status",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_status_not_null",
+      "definition": "NOT NULL status"
+    },
+    {
+      "cle": "exclusion|programs|NOT NULL updated_at",
+      "nature": "exclusion",
+      "table": "programs",
+      "nom": "programs_updated_at_not_null",
+      "definition": "NOT NULL updated_at"
+    },
+    {
       "cle": "exclusion|qg_assignments|NOT NULL created_at",
       "nature": "exclusion",
       "table": "qg_assignments",
@@ -14038,6 +14528,83 @@
       "definition": "NOT NULL title"
     },
     {
+      "cle": "exclusion|role_assignment_scopes|NOT NULL assignment_id",
+      "nature": "exclusion",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_assignment_id_not_null",
+      "definition": "NOT NULL assignment_id"
+    },
+    {
+      "cle": "exclusion|role_assignment_scopes|NOT NULL created_at",
+      "nature": "exclusion",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_created_at_not_null",
+      "definition": "NOT NULL created_at"
+    },
+    {
+      "cle": "exclusion|role_assignment_scopes|NOT NULL id",
+      "nature": "exclusion",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "cle": "exclusion|role_assignment_scopes|NOT NULL scope_ref",
+      "nature": "exclusion",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_scope_ref_not_null",
+      "definition": "NOT NULL scope_ref"
+    },
+    {
+      "cle": "exclusion|role_assignment_scopes|NOT NULL scope_type",
+      "nature": "exclusion",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_scope_type_not_null",
+      "definition": "NOT NULL scope_type"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL granted_at",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_granted_at_not_null",
+      "definition": "NOT NULL granted_at"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL id",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_id_not_null",
+      "definition": "NOT NULL id"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL platform_user_id",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_platform_user_id_not_null",
+      "definition": "NOT NULL platform_user_id"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL program_id",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_program_id_not_null",
+      "definition": "NOT NULL program_id"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL role_key",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_role_key_not_null",
+      "definition": "NOT NULL role_key"
+    },
+    {
+      "cle": "exclusion|role_assignments|NOT NULL status",
+      "nature": "exclusion",
+      "table": "role_assignments",
+      "nom": "role_assignments_status_not_null",
+      "definition": "NOT NULL status"
+    },
+    {
       "cle": "exclusion|role_permissions|NOT NULL created_at",
       "nature": "exclusion",
       "table": "role_permissions",
@@ -14073,6 +14640,13 @@
       "definition": "NOT NULL school"
     },
     {
+      "cle": "exclusion|roles|NOT NULL \"position\"",
+      "nature": "exclusion",
+      "table": "roles",
+      "nom": "roles_position_not_null",
+      "definition": "NOT NULL \"position\""
+    },
+    {
       "cle": "exclusion|roles|NOT NULL configured",
       "nature": "exclusion",
       "table": "roles",
@@ -14087,6 +14661,13 @@
       "definition": "NOT NULL id"
     },
     {
+      "cle": "exclusion|roles|NOT NULL is_template",
+      "nature": "exclusion",
+      "table": "roles",
+      "nom": "roles_is_template_not_null",
+      "definition": "NOT NULL is_template"
+    },
+    {
       "cle": "exclusion|roles|NOT NULL role_key",
       "nature": "exclusion",
       "table": "roles",
@@ -14099,6 +14680,13 @@
       "table": "roles",
       "nom": "roles_school_not_null",
       "definition": "NOT NULL school"
+    },
+    {
+      "cle": "exclusion|roles|NOT NULL status",
+      "nature": "exclusion",
+      "table": "roles",
+      "nom": "roles_status_not_null",
+      "definition": "NOT NULL status"
     },
     {
       "cle": "exclusion|roles|NOT NULL updated_at",
@@ -15473,6 +16061,13 @@
       "definition": "NOT NULL language"
     },
     {
+      "cle": "exclusion|users|NOT NULL must_change_password",
+      "nature": "exclusion",
+      "table": "users",
+      "nom": "users_must_change_password_not_null",
+      "definition": "NOT NULL must_change_password"
+    },
+    {
       "cle": "exclusion|users|NOT NULL name",
       "nature": "exclusion",
       "table": "users",
@@ -15753,6 +16348,13 @@
       "definition": "CREATE UNIQUE INDEX ON hifz_week_sessions USING btree (plan_id, day_index, kind) [unique]"
     },
     {
+      "cle": "index|identity_decisions|CREATE INDEX ON identity_decisions USING btree (kind, decided_at DESC)",
+      "nature": "index",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_kind_idx",
+      "definition": "CREATE INDEX ON identity_decisions USING btree (kind, decided_at DESC)"
+    },
+    {
       "cle": "index|nourania_mastery|CREATE UNIQUE INDEX ON nourania_mastery USING btree (student_id, item, skill) [unique]",
       "nature": "index",
       "table": "nourania_mastery",
@@ -15786,6 +16388,27 @@
       "table": "qg_topic_mastery",
       "nom": "qg_topic_mastery_student_topic",
       "definition": "CREATE UNIQUE INDEX ON qg_topic_mastery USING btree (student_id, topic_slug) [unique]"
+    },
+    {
+      "cle": "index|role_assignment_scopes|CREATE INDEX ON role_assignment_scopes USING btree (assignment_id)",
+      "nature": "index",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_assignment_idx",
+      "definition": "CREATE INDEX ON role_assignment_scopes USING btree (assignment_id)"
+    },
+    {
+      "cle": "index|role_assignments|CREATE INDEX ON role_assignments USING btree (platform_user_id, status)",
+      "nature": "index",
+      "table": "role_assignments",
+      "nom": "role_assignments_user_idx",
+      "definition": "CREATE INDEX ON role_assignments USING btree (platform_user_id, status)"
+    },
+    {
+      "cle": "index|role_assignments|CREATE INDEX ON role_assignments USING btree (program_id, role_key)",
+      "nature": "index",
+      "table": "role_assignments",
+      "nom": "role_assignments_program_idx",
+      "definition": "CREATE INDEX ON role_assignments USING btree (program_id, role_key)"
     },
     {
       "cle": "index|role_permissions|CREATE INDEX ON role_permissions USING btree (school, role_key)",
@@ -16411,6 +17034,20 @@
       "definition": "relkind=r"
     },
     {
+      "cle": "table|identity_decisions|relkind=r",
+      "nature": "table",
+      "table": "identity_decisions",
+      "nom": null,
+      "definition": "relkind=r"
+    },
+    {
+      "cle": "table|identity_proposals|relkind=v",
+      "nature": "table",
+      "table": "identity_proposals",
+      "nom": null,
+      "definition": "relkind=v"
+    },
+    {
       "cle": "table|learning_plans|relkind=r",
       "nature": "table",
       "table": "learning_plans",
@@ -16537,6 +17174,13 @@
       "definition": "relkind=r"
     },
     {
+      "cle": "table|programs|relkind=r",
+      "nature": "table",
+      "table": "programs",
+      "nom": null,
+      "definition": "relkind=r"
+    },
+    {
       "cle": "table|qg_assignments|relkind=r",
       "nature": "table",
       "table": "qg_assignments",
@@ -16617,6 +17261,20 @@
       "cle": "table|revisions|relkind=r",
       "nature": "table",
       "table": "revisions",
+      "nom": null,
+      "definition": "relkind=r"
+    },
+    {
+      "cle": "table|role_assignment_scopes|relkind=r",
+      "nature": "table",
+      "table": "role_assignment_scopes",
+      "nom": null,
+      "definition": "relkind=r"
+    },
+    {
+      "cle": "table|role_assignments|relkind=r",
+      "nature": "table",
+      "table": "role_assignments",
       "nom": null,
       "definition": "relkind=r"
     },
@@ -16852,6 +17510,13 @@
       "definition": "UNIQUE (student_id, date)"
     },
     {
+      "cle": "unique|identity_decisions|UNIQUE (kind, source_system, source_user_id)",
+      "nature": "unique",
+      "table": "identity_decisions",
+      "nom": "identity_decisions_kind_source_system_source_user_id_key",
+      "definition": "UNIQUE (kind, source_system, source_user_id)"
+    },
+    {
       "cle": "unique|learning_plans|UNIQUE (student_id)",
       "nature": "unique",
       "table": "learning_plans",
@@ -16887,6 +17552,13 @@
       "definition": "UNIQUE (payroll_id)"
     },
     {
+      "cle": "unique|programs|UNIQUE (key)",
+      "nature": "unique",
+      "table": "programs",
+      "nom": "programs_key_key",
+      "definition": "UNIQUE (key)"
+    },
+    {
       "cle": "unique|qg_live_rooms|UNIQUE (code)",
       "nature": "unique",
       "table": "qg_live_rooms",
@@ -16906,6 +17578,20 @@
       "table": "qg_topics",
       "nom": "qg_topics_slug_unique",
       "definition": "UNIQUE (slug)"
+    },
+    {
+      "cle": "unique|role_assignment_scopes|UNIQUE (assignment_id, scope_type, scope_ref)",
+      "nature": "unique",
+      "table": "role_assignment_scopes",
+      "nom": "role_assignment_scopes_assignment_id_scope_type_scope_ref_key",
+      "definition": "UNIQUE (assignment_id, scope_type, scope_ref)"
+    },
+    {
+      "cle": "unique|role_assignments|UNIQUE (platform_user_id, program_id, role_key)",
+      "nature": "unique",
+      "table": "role_assignments",
+      "nom": "role_assignments_platform_user_id_program_id_role_key_key",
+      "definition": "UNIQUE (platform_user_id, program_id, role_key)"
     },
     {
       "cle": "unique|role_permissions|UNIQUE (school, role_key, permission)",

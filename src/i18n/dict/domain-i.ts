@@ -370,5 +370,4 @@ export const domainI: Record<string, [string, string]> = {
   "Imported questions arrive as drafts: you still approve them.": ["Les questions importées arrivent en brouillon : vous les validez ensuite.", "تصل الأسئلة المستوردة كمسوّدات: وأنتم تعتمدونها بعد ذلك."],
   "Import done: {added} added, {updated} updated, {skipped} already present.": ["Import terminé : {added} ajoutée(s), {updated} mise(s) à jour, {skipped} déjà présente(s).", "تم الاستيراد: أُضيف {added}، وحُدّث {updated}، و{skipped} موجود مسبقًا."],
   "Preview: the first {shown} of {valid} question(s).": ["Aperçu : les {shown} premières sur {valid} question(s).", "معاينة: أول {shown} من {valid} سؤالًا."],
-
 };

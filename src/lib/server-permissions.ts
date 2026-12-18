@@ -54,6 +54,25 @@ export async function holdsPermission(actor: Actor | null | undefined, school: S
 }
 
 /**
+ * Garde de route : `null` quand **l'un** des droits est détenu.
+ *
+ * V5-7.03 — Sert là où un droit étroit et un droit large ouvrent le même geste :
+ * encaisser demande `finance.payment` (guichet) **ou** `finance.edit` (trésorerie).
+ * Écrire cette disjonction une seule fois évite qu'une des deux routes l'oublie.
+ */
+export async function requireAnyPermission(
+  actor: Actor | null | undefined,
+  school: School,
+  keys: readonly string[],
+  message = "Forbidden",
+): Promise<Response | null> {
+  if (!actor || keys.length === 0) return Response.json({ error: message, permission: keys[0] ?? null }, { status: 403 });
+  const granted = await permissionsForSchool(school, actor.role);
+  if (keys.some((key) => granted.includes(key))) return null;
+  return Response.json({ error: message, permission: keys.join(" | ") }, { status: 403 });
+}
+
+/**
  * Garde de route : `null` quand le droit est détenu, une réponse 403 prête à
  * renvoyer sinon. La forme volontairement étroite (`null | Response`) oblige
  * l'appelant à traiter le refus — on ne peut pas « oublier » de le faire.

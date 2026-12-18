@@ -69,15 +69,25 @@ describe("installation : aucun droit ne bouge", () => {
     expect(await effectivePermissions("ahl-alquran", "parent")).toEqual([]);
   });
 
-  it("l'administrateur reçoit les quinze droits, l'enseignant sept", async () => {
+  it("l'administrateur reçoit tout le catalogue, l'enseignant ses 18 gestes", async () => {
     expect(await effectivePermissions("otrojah", "admin")).toHaveLength(TOTAL);
     // V5-6.74 — L'enseignant en avait huit, dont `audit.view`. Ce droit a quitté
     // ses défauts parce que l'écran exigeait déjà la direction : le droit disait
     // le contraire de ce que la plateforme faisait. Aucun enseignant ne perd donc
     // un accès qu'il exerçait ; une école qui veut lui ouvrir le journal l'accorde.
-    expect(await effectivePermissions("otrojah", "teacher")).toHaveLength(7);
+    //
+    // V5-7.01 (0031) — 7 puis 18 : les onze droits ajoutés (`tajwid.*`,
+    // `nourania.*`, `games.host`, `studio.review`, `hifz.review`, `groups.view`,
+    // `attendance.justify`, `resources.view`) ne sont pas des cadeaux, ce sont
+    // les gestes que l'enseignant exerce DÉJÀ dans les routes de ces modules.
+    // Les omettre l'aurait privé de ces écrans le jour où les routes passeront
+    // à `requirePermission`. Le nombre est ici pour qu'un changement futur de
+    // défauts se voie : le modifier est une décision, pas une retouche.
+    expect(await effectivePermissions("otrojah", "teacher")).toHaveLength(18);
     expect(await effectivePermissions("otrojah", "teacher")).not.toContain("audit.view");
-    expect(await effectivePermissions("otrojah", "parent")).toHaveLength(4);
+    expect(await effectivePermissions("otrojah", "teacher")).not.toContain("finance.view");
+    expect(await effectivePermissions("otrojah", "teacher")).not.toContain("roles.manage");
+    expect(await effectivePermissions("otrojah", "parent")).toHaveLength(5);
   });
 });
 

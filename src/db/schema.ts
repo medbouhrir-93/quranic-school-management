@@ -31,6 +31,11 @@ export const users = pgTable("users", {
   status: text("status").notNull().default("active"),
   /** Incrémenté à chaque révocation : les sessions d'un autre numéro tombent. */
   sessionVersion: integer("session_version").notNull().default(0),
+  /**
+   * V1 comptes — mot de passe temporaire à tourner au premier passage :
+   * le compte est ouvert, mais la clé n'est la sienne qu'après l'avoir changée.
+   */
+  mustChangePassword: boolean("must_change_password").notNull().default(false),
   lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
   suspendedAt: timestamp("suspended_at", { withTimezone: true }),
   suspendedReason: text("suspended_reason"),

@@ -1,44 +1,28 @@
-LOT M1e -- "QUI TRAVAILLE OU" (V5-7.05)
-=======================================
+LOT M2b — Migrations 0031→0034 manquantes (correctif de tests)
+==============================================================
 
-Ce lot est du CODE, pas des migrations. Il s'ajoute a un projet qui a deja
-recu 0031 a 0034. Aucune migration nouvelle, aucune table nouvelle.
+Constat : le dossier drizzle/ du PC ne contenait pas les migrations
+0031–0034 (le paquet lot-M1e ne transportait pas drizzle/). Le harnais
+de tests construisait donc une base sans le catalogue de rôles, sans
+programs, sans la file d'identité, sans role_assignments — d'où le refus
+de schéma au `npm run verify`.
 
-CE QU'IL FAIT
--------------
-Ajoute, dans la section "Roles et permissions" des deux tableaux de bord, un
-panneau qui repond a la question "qui travaille ou, et avec quel role" --
-un role par programme, plusieurs programmes pour une meme personne.
+Contenu (8 fichiers, à copier dans drizzle/) :
+  0031_v5_roles_catalogue.sql (+ .down.sql)   is_template/status/position sur roles
+  0032_v5_programs.sql (+ .down.sql)          table programs
+  0033_v5_identity_queue.sql (+ .down.sql)    identity_decisions + identity_proposals
+  0034_v5_role_assignments.sql (+ .down.sql)  role_assignments + role_assignment_scopes
 
-Aucune entree de navigation nouvelle. Rien de ce qui existait n'a bouge.
+IMPORTANT — drizzle/schema-reference.json : NE PAS copier celui d'Arena.
+La référence d'empreinte dépend de la version de PostgreSQL (le PC est en
+18.7, qui note les contraintes NOT NULL différemment). Elle se RÉGÉNÈRE
+sur le PC :
 
-CE QU'IL NE PEUT PAS ENCORE FAIRE CHEZ VOUS
--------------------------------------------
-Votre base a 45 comptes reels (41 dans `users`, 4 dans `aq_users`), mais
-`platform_users` est VIDE et `migration_identity_map` ne contient aucune
-correspondance utilisable. Une affectation doit nommer un compte canonique :
-sans lui, elle designerait quelqu'un qui n'existe pas.
+  $env:UPDATE_SCHEMA_REFERENCE="1"; npm run verify; Remove-Item Env:UPDATE_SCHEMA_REFERENCE
 
-Le panneau le dit a l'ecran, montre les 45 comptes et les 21 modeles, et
-n'ecrit rien. C'est volontaire : l'arbitrage d'identite (les 47 propositions
-de la migration 0033) doit etre rendu d'abord, par la direction.
+Le harnais réécrit alors drizzle/schema-reference.json à partir de la base
+vraiment construite sur le PC, puis lance la campagne complète.
 
-CE QU'IL FAUT FAIRE, DANS L'ORDRE
----------------------------------
-1. terminer l'application de 0031 a 0034 (script M1-Lancer.cmd) ;
-2. copier les 7 fichiers ci-dessous dans le projet, en respectant les chemins ;
-3. relancer l'application ;
-4. ouvrir Ecole > Roles et permissions : le panneau "Qui travaille ou" est
-   en bas, sous les comptes et acces.
-
-Le dictionnaire recoit 38 entrees FR et AR (`src/i18n/dict/domain-f.ts`).
-Les cles anglaises existent deja dans le fichier ; les 38 lignes ajoutees sont
-en fin de bloc, sous le commentaire "V5-7.05".
-
-VERIFICATION
-------------
-  npx eslint src tests
-  npx vitest run        (ou: npm test)
-
-Attendu : 122 fichiers, 1 505 tests verts, 1 ignore.
-Mesure du 24/11 : 122 fichiers / 1 505 verts / 72,15 s.
+Base de production (Neon) : rien à faire — ces tables y existent déjà
+(dump du PC). Seule la migration 0035 (mot de passe temporaire) reste à
+appliquer sur Neon si ce n'est pas déjà fait.

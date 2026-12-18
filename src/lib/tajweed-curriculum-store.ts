@@ -17,7 +17,7 @@
  * jamais le niveau calcule.
  */
 
-import { and, asc, desc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 
 import { db } from "@/db";
 import {
@@ -31,7 +31,6 @@ import {
   tajweedStudentLevels,
 } from "@/db/schema";
 import { CURRICULUM, levelOfRule } from "@/lib/tajweed-curriculum";
-import { echangerPositions } from "@/lib/tajweed-programme-edit";
 import {
   CATEGORIES,
   MAITRISE_DEFAUT,
@@ -247,13 +246,7 @@ export async function lireNiveauDeRegle(): Promise<Map<string, number>> {
   return statique;
 }
 
-/**
- * Le niveau qu'un eleve suit aujourd'hui, s'il a ete place explicitement.
- *
- * V5-6.95 — c'est le placement le PLUS RECENT qui fait foi. `placerEleve` ajoute
- * une ligne a chaque decision ; l'ancien tri croissant rendait donc toujours la
- * toute premiere, et un deuxieme placement restait invisible a l'ecran.
- */
+/** Le niveau qu'un eleve suit aujourd'hui, s'il a ete place explicitement. */
 export async function lireNiveauAffecte(studentId: number) {
   const [ligne] = await db
     .select({
@@ -268,7 +261,7 @@ export async function lireNiveauAffecte(studentId: number) {
     .from(tajweedStudentLevels)
     .innerJoin(tajweedLevels, eq(tajweedLevels.id, tajweedStudentLevels.levelId))
     .where(and(eq(tajweedStudentLevels.school, ECOLE), eq(tajweedStudentLevels.studentId, studentId)))
-    .orderBy(desc(tajweedStudentLevels.createdAt), desc(tajweedStudentLevels.id))
+    .orderBy(asc(tajweedStudentLevels.createdAt))
     .limit(1);
   return ligne ?? null;
 }
@@ -296,54 +289,6 @@ export async function placerEleve(params: {
     })
     .returning();
   return ligne;
-}
-
-export type ResultatDeplacement =
-  | { ok: true; courant: number; voisin: number }
-  | { ok: false; raison: "introuvable" | "extremite" | "incoherent" };
-
-/**
- * V5-6.95 — Echange la position d'un niveau avec celle de son voisin, d'un cran.
- *
- * Tout se passe dans UNE transaction, apres avoir verrouille les niveaux de
- * l'ecole : deux administrateurs qui cliquent en meme temps s'attendent au lieu
- * de s'ecraser. Le voisin est identifie par sa position dans les lignes
- * verrouillees, jamais par une relecture faite apres le premier UPDATE (c'est
- * ainsi que l'ancienne route ne retrouvait plus le voisin, et laissait deux
- * niveaux a la meme position).
- *
- * L'echange passe par une position provisoire (maximum + 1) : un index unique
- * sur (ecole, position) ne tolererait pas deux lignes identiques, meme un
- * instant au milieu d'une instruction.
- *
- * Si les positions sont deja incoherentes (doublon), on refuse de deviner :
- * "incoherent" plutot qu'un echange qui aggraverait le desordre.
- */
-export async function deplacerNiveau(levelId: number, sens: -1 | 1): Promise<ResultatDeplacement> {
-  return db.transaction(async (tx): Promise<ResultatDeplacement> => {
-    const lignes = await tx
-      .select({ id: tajweedLevels.id, position: tajweedLevels.position })
-      .from(tajweedLevels)
-      .where(eq(tajweedLevels.school, ECOLE))
-      .orderBy(asc(tajweedLevels.id))
-      .for("update");
-
-    if (!lignes.some((ligne) => ligne.id === levelId)) return { ok: false, raison: "introuvable" };
-
-    const echange = echangerPositions(lignes, levelId, sens);
-    if (!echange) return { ok: false, raison: "extremite" };
-
-    const voisins = lignes.filter((ligne) => ligne.position === echange.voisin && ligne.id !== levelId);
-    if (voisins.length !== 1) return { ok: false, raison: "incoherent" };
-    const voisin = voisins[0];
-
-    const provisoire = Math.max(...lignes.map((ligne) => ligne.position)) + 1;
-    const maintenant = new Date();
-    await tx.update(tajweedLevels).set({ position: provisoire, updatedAt: maintenant }).where(eq(tajweedLevels.id, levelId));
-    await tx.update(tajweedLevels).set({ position: echange.courant, updatedAt: maintenant }).where(eq(tajweedLevels.id, voisin.id));
-    await tx.update(tajweedLevels).set({ position: echange.voisin, updatedAt: maintenant }).where(eq(tajweedLevels.id, levelId));
-    return { ok: true, courant: echange.courant, voisin: echange.voisin };
-  });
 }
 
 /** Politique de maitrise en vigueur, avec le defaut du code si la ligne manque. */

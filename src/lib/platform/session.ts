@@ -46,6 +46,12 @@ export async function createPlatformSession(userId: string) {
   });
 }
 
+/** L'empreinte de la session courante : celle qu'on garde quand toutes les autres tombent. */
+export async function currentTokenHash(): Promise<string | null> {
+  const token = (await cookies()).get(COOKIE)?.value;
+  return token ? hashToken(token) : null;
+}
+
 export async function destroyPlatformSession() {
   const jar = await cookies();
   const token = jar.get(COOKIE)?.value;

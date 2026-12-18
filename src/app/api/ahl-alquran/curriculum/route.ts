@@ -1,18 +1,12 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/db";
-import { aqEnrollments, aqHalaqas, aqHalaqaTeachers, aqUsers, tajweedHalaqaPrograms, tajweedLevels } from "@/db/schema";
+import { aqEnrollments, aqHalaqaTeachers, aqUsers } from "@/db/schema";
 import { getAqUser } from "@/lib/ahl-alquran/auth";
 import { progressFor, rosterFor } from "@/lib/ahl-alquran/curriculum-progress";
 import { CURRICULUM } from "@/lib/tajweed-curriculum";
-import {
-  deplacerNiveau,
-  ensureTajweedCurriculum,
-  lireNiveauAffecte,
-  lireProgramme,
-  placerEleve,
-  ECOLE,
-} from "@/lib/tajweed-curriculum-store";
-import { fusionnerTitre, gestesAutorises, statutValide, type Langue } from "@/lib/tajweed-programme-edit";
+import { ensureTajweedCurriculum, lireNiveauAffecte, lireProgramme, placerEleve, ECOLE } from "@/lib/tajweed-curriculum-store";
+import { echangerPositions, fusionnerTitre, gestesAutorises, statutValide, type Langue } from "@/lib/tajweed-programme-edit";
+import { tajweedHalaqaPrograms, tajweedLevels } from "@/db/schema";
 import { writeAudit } from "@/lib/school-access";
 
 /**
@@ -41,17 +35,11 @@ export const dynamic = "force-dynamic";
  * le referentiel statique, comme avant ce lot.
  */
 let semis: Promise<void> | null = null;
-let dernierEchecSemis = 0;
-/** V5-6.95 — un semis qui a echoue (migration 0030 pas encore jouee) est retente apres ce delai. */
-const DELAI_NOUVEL_ESSAI_MS = 30_000;
 function garantirSemis(): Promise<void> {
-  const aReessayer = semis !== null && dernierEchecSemis !== 0 && Date.now() - dernierEchecSemis >= DELAI_NOUVEL_ESSAI_MS;
-  if (!semis || aReessayer) {
-    dernierEchecSemis = 0;
+  if (!semis) {
     semis = ensureTajweedCurriculum()
       .then(() => undefined)
       .catch((error: unknown) => {
-        dernierEchecSemis = Date.now();
         console.warn("[tajweed] semis du programme indisponible :", (error as Error)?.message ?? error);
       });
   }
@@ -158,26 +146,6 @@ const nombre = (valeur: unknown): number | null => {
   return Number.isSafeInteger(n) && n > 0 ? n : null;
 };
 
-/** V5-6.95 — un entier, ou null explicite ; tout le reste (absent, booleen, texte vide) est invalide. */
-const entierOuNul = (valeur: unknown): number | null | "invalide" => {
-  if (valeur === null) return null;
-  if (typeof valeur === "number" || (typeof valeur === "string" && valeur.trim() !== "")) {
-    const n = Number(valeur);
-    return Number.isSafeInteger(n) ? n : "invalide";
-  }
-  return "invalide";
-};
-
-/** V5-6.95 — un niveau qu'on peut proposer : de cette ecole, et actif (ni brouillon, ni archive). */
-async function niveauProposable(levelId: number) {
-  const [niveau] = await db
-    .select({ id: tajweedLevels.id })
-    .from(tajweedLevels)
-    .where(and(eq(tajweedLevels.id, levelId), eq(tajweedLevels.school, ECOLE), eq(tajweedLevels.status, "active")))
-    .limit(1);
-  return niveau ?? null;
-}
-
 export async function POST(request: Request) {
   const user = await getAqUser();
   if (!user) return Response.json({ error: "Forbidden" }, { status: 403 });
@@ -200,19 +168,12 @@ export async function POST(request: Request) {
     const levelId = nombre(corps.levelId);
     if (!levelId) return Response.json({ error: "Invalid level" }, { status: 400 });
 
-    const [niveau] = await db
-      .select()
-      .from(tajweedLevels)
-      .where(and(eq(tajweedLevels.id, levelId), eq(tajweedLevels.school, ECOLE)))
-      .limit(1);
+    const [niveau] = await db.select().from(tajweedLevels).where(eq(tajweedLevels.id, levelId)).limit(1);
     if (!niveau) return Response.json({ error: "Level not found" }, { status: 404 });
 
     if (action === "level-update") {
       const correctif: Record<string, unknown> = { updatedAt: new Date() };
       if (corps.title !== undefined) {
-        if (typeof corps.title !== "object" || corps.title === null || Array.isArray(corps.title)) {
-          return Response.json({ error: "Invalid title" }, { status: 400 });
-        }
         const fusion = fusionnerTitre(niveau.title, corps.title as Partial<Record<Langue, string>>);
         if (!fusion.ok) return Response.json({ error: fusion.erreur }, { status: 400 });
         correctif.title = fusion.titre;
@@ -222,13 +183,12 @@ export async function POST(request: Request) {
         correctif.status = corps.status;
       }
       if (corps.masteryMinAnswers !== undefined || corps.masteryRate !== undefined) {
-        // V5-6.95 — on n'a pas besoin des deux : celui qu'on n'envoie pas garde sa valeur.
-        const min = entierOuNul(corps.masteryMinAnswers === undefined ? niveau.masteryMinAnswers : corps.masteryMinAnswers);
-        const taux = entierOuNul(corps.masteryRate === undefined ? niveau.masteryRate : corps.masteryRate);
-        if (min === "invalide" || (min !== null && (min < 1 || min > 50))) {
+        const min = corps.masteryMinAnswers === null ? null : Number(corps.masteryMinAnswers);
+        const taux = corps.masteryRate === null ? null : Number(corps.masteryRate);
+        if (min !== null && (!Number.isSafeInteger(min) || min < 1 || min > 50)) {
           return Response.json({ error: "Invalid mastery minimum" }, { status: 400 });
         }
-        if (taux === "invalide" || (taux !== null && (taux < 1 || taux > 100))) {
+        if (taux !== null && (!Number.isSafeInteger(taux) || taux < 1 || taux > 100)) {
           return Response.json({ error: "Invalid mastery rate" }, { status: 400 });
         }
         correctif.masteryMinAnswers = min;
@@ -243,29 +203,29 @@ export async function POST(request: Request) {
         action: "tajweed.level.update",
         entityType: "tajweed_level",
         entityId: levelId,
-        before: {
-          title: niveau.title,
-          status: niveau.status,
-          masteryMinAnswers: niveau.masteryMinAnswers,
-          masteryRate: niveau.masteryRate,
-        },
-        after: {
-          title: apres.title,
-          status: apres.status,
-          masteryMinAnswers: apres.masteryMinAnswers,
-          masteryRate: apres.masteryRate,
-        },
+        before: { title: niveau.title, status: niveau.status },
+        after: { title: apres.title, status: apres.status },
       });
       return Response.json({ ok: true, level: apres });
     }
 
-    // V5-6.95 — l'echange entier (verrou, voisin, trois UPDATE) vit dans le magasin,
-    // dans une seule transaction. La route ne decide plus de l'ordre des ecritures.
-    const deplacement = await deplacerNiveau(levelId, Number(corps.sens) === -1 ? -1 : 1);
-    if (!deplacement.ok) {
-      if (deplacement.raison === "introuvable") return Response.json({ error: "Level not found" }, { status: 404 });
-      if (deplacement.raison === "extremite") return Response.json({ error: "Cannot move further" }, { status: 400 });
-      return Response.json({ error: "Level positions are inconsistent" }, { status: 409 });
+    const programme = await lireProgramme();
+    const echange = echangerPositions(
+      programme.niveaux.map((n) => ({ ...n, variants: n.variants })),
+      levelId,
+      Number(corps.sens) === -1 ? -1 : 1,
+    );
+    if (!echange) return Response.json({ error: "Cannot move further" }, { status: 400 });
+
+    // Deux UPDATE ciblés : un echange de positions, pas une reecriture de l'ordre.
+    await db.update(tajweedLevels).set({ position: echange.voisin, updatedAt: new Date() }).where(eq(tajweedLevels.id, levelId));
+    const [voisin] = await db
+      .select({ id: tajweedLevels.id })
+      .from(tajweedLevels)
+      .where(and(eq(tajweedLevels.school, ECOLE), eq(tajweedLevels.position, echange.courant)))
+      .limit(1);
+    if (voisin && voisin.id !== levelId) {
+      await db.update(tajweedLevels).set({ position: echange.courant, updatedAt: new Date() }).where(eq(tajweedLevels.id, voisin.id));
     }
     await writeAudit({
       school: "ahl-alquran",
@@ -274,8 +234,8 @@ export async function POST(request: Request) {
       action: "tajweed.level.move",
       entityType: "tajweed_level",
       entityId: levelId,
-      before: { position: deplacement.courant },
-      after: { position: deplacement.voisin },
+      before: { position: echange.courant },
+      after: { position: echange.voisin },
     });
     return Response.json({ ok: true });
   }
@@ -301,17 +261,6 @@ export async function POST(request: Request) {
         .where(and(eq(aqHalaqaTeachers.teacherId, user.id), inArray(aqHalaqaTeachers.halaqaId, halaqaIds)));
       if (!liens.length) return Response.json({ error: "Forbidden: student outside your Halaqas" }, { status: 403 });
     }
-
-    // V5-6.95 — apres le controle de perimetre (un enseignant ne doit pas pouvoir sonder
-    // l'existence d'un eleve hors de ses Halaqas) : un niveau archive, brouillon ou etranger
-    // n'est pas proposable, et un identifiant qui n'est pas un eleve donnerait un 500 muet.
-    if (!(await niveauProposable(levelId))) return Response.json({ error: "Level not available" }, { status: 400 });
-    const [eleve] = await db
-      .select({ id: aqUsers.id })
-      .from(aqUsers)
-      .where(and(eq(aqUsers.id, studentId), eq(aqUsers.role, "student")))
-      .limit(1);
-    if (!eleve) return Response.json({ error: "Student not found" }, { status: 404 });
 
     // Un motif trop long est REFUSE, pas coupe : une coupe silencieuse
     // enregistrerait une justification tronquee sans le dire a personne.
@@ -342,14 +291,8 @@ export async function POST(request: Request) {
 
   if (action === "halaqa-program") {
     const halaqaId = nombre(corps.halaqaId);
+    const levelId = corps.levelId === null ? null : nombre(corps.levelId);
     if (!halaqaId) return Response.json({ error: "Invalid Halaqa" }, { status: 400 });
-    // V5-6.95 — null efface le niveau, et SEUL null l'efface : un identifiant absent
-    // ou illisible ne doit plus retirer en silence le programme d'une Halaqa.
-    let levelId: number | null = null;
-    if (corps.levelId !== null) {
-      levelId = nombre(corps.levelId);
-      if (!levelId) return Response.json({ error: "Invalid level" }, { status: 400 });
-    }
 
     if (user.role === "teacher") {
       const liens = await db
@@ -359,12 +302,6 @@ export async function POST(request: Request) {
       if (!liens.length) return Response.json({ error: "Forbidden: not your Halaqa" }, { status: 403 });
     } else if (user.role !== "admin") {
       return Response.json({ error: "Forbidden" }, { status: 403 });
-    }
-
-    const [halaqa] = await db.select({ id: aqHalaqas.id }).from(aqHalaqas).where(eq(aqHalaqas.id, halaqaId)).limit(1);
-    if (!halaqa) return Response.json({ error: "Halaqa not found" }, { status: 404 });
-    if (levelId !== null && !(await niveauProposable(levelId))) {
-      return Response.json({ error: "Level not available" }, { status: 400 });
     }
 
     const [ligne] = await db

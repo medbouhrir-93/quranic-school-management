@@ -15,19 +15,33 @@ import {
 import { todayInSchoolTimezone } from "@/lib/school-access";
 import { buildMonthlyFinanceReport, isValidMonth, type ReportLine } from "@/lib/finance-report";
 import { requestOriginAllowed } from "@/lib/request-origin";
+import { permissionsForSchool } from "@/lib/server-permissions";
 
 export const dynamic = "force-dynamic";
 type School = "otrojah" | "ahl-alquran";
 type Kind = FinanceKind;
-async function authorize(school: School) {
+/**
+ * V5-7.03 — Le droit décide, plus le nom du rôle.
+ *
+ * Cette route exigeait `role === "admin"` : une secrétaire ou une comptable
+ * n'existait pas, même avec tous les droits du monde, parce que son rôle ne
+ * s'appelait pas « admin ». Elle demande maintenant des droits, et rend
+ * l'identité avec eux — les droits servent aussi à distinguer les gestes à
+ * l'intérieur de la route.
+ */
+type Autorise = { id: number; role: string; granted: string[] };
+
+async function authorized(school: School, keys: readonly string[] = []): Promise<Autorise | null> {
   const user = school === "otrojah" ? await getCurrentUser() : await getAqUser();
-  return user?.role === "admin";
+  if (!user) return null;
+  const role = String(user.role);
+  const granted = await permissionsForSchool(school, role);
+  if (keys.length > 0 && !keys.some((key) => granted.includes(key))) return null;
+  return { id: user.id, role, granted };
 }
-/** Authenticated admin of `school`, or null. Mirrors authorize() but keeps the identity. */
-async function actorOf(school: School) {
-  const user = school === "otrojah" ? await getCurrentUser() : await getAqUser();
-  return user?.role === "admin" ? { id: user.id, role: user.role } : null;
-}
+
+/** Les droits qui ouvrent le geste « encaisser » : guichet, ou trésorerie. */
+const ENCAISSER = ["finance.payment", "finance.edit"] as const;
 
 /**
  * V5-2 audit helper for financial entries. Failures are logged, never surfaced:
@@ -78,7 +92,7 @@ function validStatus(kind: Kind, value: unknown) {
 export async function GET(req: NextRequest) {
   const school = req.nextUrl.searchParams.get("school");
   if (school !== "otrojah" && school !== "ahl-alquran") return NextResponse.json({ error: "Invalid school" }, { status: 400 });
-  if (!(await authorize(school))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!(await authorized(school, ["finance.view"]))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   try {
     const payroll = await db.select().from(teacherPayroll).where(eq(teacherPayroll.school, school));
     if (req.nextUrl.searchParams.get("export") === "payroll") {
@@ -226,10 +240,18 @@ export async function POST(req: NextRequest) {
   if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return NextResponse.json({ error: "JSON required" }, { status: 415 });
   const school = req.nextUrl.searchParams.get("school");
   if (school !== "otrojah" && school !== "ahl-alquran") return NextResponse.json({ error: "Invalid school" }, { status: 400 });
-  if (!(await authorize(school))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const actor = await actorOf(school);
+  const who = await authorized(school);
+  if (!who) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const actor = { id: who.id, role: who.role };
   let body: Record<string, unknown>;
   try { body = await req.json(); if (!body || Array.isArray(body) || typeof body !== "object") throw Error(); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
+  // Encaisser (guichet) ou engager une dépense (trésorerie) : deux droits
+  // différents pour deux gestes différents. `finance.edit` garde l'encaissement —
+  // une école qui l'a déjà accordé à quelqu'un ne lui retire rien.
+  const requis = body.kind === "tuition" ? ENCAISSER : ["finance.edit"];
+  if (!requis.some((key) => who.granted.includes(key))) {
+    return NextResponse.json({ error: "Forbidden", permission: requis.join(" | ") }, { status: 403 });
+  }
   if (!validAmount(body.amount) || !optionalText(body.notes) || !optionalText(body.method, 80)) return NextResponse.json({ error: "Invalid amount or text" }, { status: 400 });
   // V5-6.36 : ne pas laisser écrire un statut dans une colonne qui n'existe pas.
   if (!(await financeStatusAvailable())) return NextResponse.json({ error: FINANCE_MIGRATION_MISSING.message, code: FINANCE_MIGRATION_MISSING.code }, { status: 503 });
@@ -311,8 +333,9 @@ export async function PATCH(req: NextRequest) {
   if (!req.headers.get("content-type")?.toLowerCase().startsWith("application/json")) return NextResponse.json({ error: "JSON required" }, { status: 415 });
   const school = req.nextUrl.searchParams.get("school");
   if (school !== "otrojah" && school !== "ahl-alquran") return NextResponse.json({ error: "Invalid school" }, { status: 400 });
-  if (!(await authorize(school))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  const actor = await actorOf(school);
+  const who = await authorized(school, ["finance.edit"]);
+  if (!who) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const actor = { id: who.id, role: who.role };
   let body: Record<string, unknown>;
   try { body = await req.json(); if (!body || Array.isArray(body) || typeof body !== "object") throw Error(); }
   catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }

@@ -20,7 +20,9 @@ export function PlatformLogin() {
       const res = await fetch("/api/platform/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
       const result = await res.json();
       if (!res.ok) {setError(result.error || t("Could not connect. Please try again.")); return;}
-      router.push("/portal");
+      // V1 comptes — le serveur dit où aller : `/changer-mot-de-passe` quand une
+      // clé temporaire doit être remplacée, `/portal` sinon.
+      router.push(typeof result.redirect === "string" ? result.redirect : "/portal");
       router.refresh();
     } catch {setError(t("Could not connect. Please try again."));} finally {setLoading(false);}
   }

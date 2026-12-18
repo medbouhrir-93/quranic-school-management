@@ -33,7 +33,20 @@ export async function getCurrentUser(_tokenOverride?: string | null): Promise<Us
     const legacyId = await getSchoolLegacyId("otrojah");
     if (legacyId === null) return null;
     const [row] = await db.select({ id: users.id, name: users.name, email: users.email, role: users.role, phone: users.phone, language: users.language }).from(users).where(eq(users.id, legacyId)).limit(1);
-    return row ? { ...row, role: row.role as Role, language: isLocale(row.language) ? row.language : "en" } : null;
+    if (!row) return null;
+    // V1 comptes — une clé temporaire n'ouvre pas l'école : tant que
+    // `must_change_password` est vrai, le compte existe mais n'entre pas.
+    // Seul `/changer-mot-de-passe`, qui passe par l'identité plateforme, reste
+    // ouvert. La lecture tolère une base sans migration 0035 : sans la colonne,
+    // rien ne change au comportement d'avant.
+    const flag = await db
+      .select({ must: users.mustChangePassword })
+      .from(users)
+      .where(eq(users.id, row.id))
+      .limit(1)
+      .catch(() => [{ must: false }]);
+    if (flag[0]?.must) return null;
+    return { ...row, role: row.role as Role, language: isLocale(row.language) ? row.language : "en" };
   }
   return null;
 }

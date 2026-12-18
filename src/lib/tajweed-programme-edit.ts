@@ -66,7 +66,7 @@ export function fusionnerTitre(
  * un bouton inerte qu'un `UPDATE` qui recule un niveau a la position zero.
  */
 export function echangerPositions(
-  niveaux: Array<Pick<NiveauEditable, "id" | "position">>,
+  niveaux: NiveauEditable[],
   niveauId: number,
   sens: -1 | 1,
 ): { courant: number; voisin: number } | null {

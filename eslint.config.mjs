@@ -80,6 +80,10 @@ export default tseslint.config(
       "scripts/lint-*.mjs",
       "eslint-report.json",
       "lint-diagnostic.txt",
+      // Script de diagnostic de connexion, joue une fois a la main en CommonJS :
+      // ni application, ni module, ni importe par rien -- comme les scripts
+      // d'audit ci-dessus, il ne se linte pas.
+      "Verifier-Connexion.js",
     ],
   },
   ...tseslint.configs.recommended,
